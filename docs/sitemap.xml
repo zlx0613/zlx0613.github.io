@@ -2,14 +2,22 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://zlx0613.github.io/posts/my-first-post/index.html</loc>
-    <lastmod>2026-11-25T03:52:45.588Z</lastmod>
+    <lastmod>2026-11-27T07:04:20.389Z</lastmod>
+  </url>
+  <url>
+    <loc>https://zlx0613.github.io/index.html</loc>
+    <lastmod>2026-11-25T03:07:49.866Z</lastmod>
   </url>
   <url>
     <loc>https://zlx0613.github.io/about.html</loc>
     <lastmod>2026-11-25T00:37:24.786Z</lastmod>
   </url>
   <url>
-    <loc>https://zlx0613.github.io/index.html</loc>
-    <lastmod>2026-11-25T03:07:49.866Z</lastmod>
+    <loc>https://zlx0613.github.io/experiments/machine-learning-1.html</loc>
+    <lastmod>2026-12-06T13:45:36.959Z</lastmod>
+  </url>
+  <url>
+    <loc>https://zlx0613.github.io/posts/machine-learning-1/index.html</loc>
+    <lastmod>2026-12-06T13:57:58.480Z</lastmod>
   </url>
 </urlset>

@@ -2,6 +2,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/machine-learning-1/index.html",
       "/posts/my-first-post/index.html"
     ]
   }
