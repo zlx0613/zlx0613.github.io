@@ -104,7 +104,7 @@ font-style: inherit;">python</span> hello.py</span></code></pre></div></div>
   <pubDate>Tue, 24 Nov 2026 16:00:00 GMT</pubDate>
 </item>
 <item>
-  <title>机器学习笔记01：监督学习</title>
+  <title>机器学习笔记01</title>
   <dc:creator>zlx0613 </dc:creator>
   <link>https://zlx0613.github.io/posts/machine-learning-1/</link>
   <description><![CDATA[ 
@@ -140,7 +140,7 @@ font-style: inherit;">python</span> hello.py</span></code></pre></div></div>
 <div class="quarto-embed-nb-cell">
 <p>##线性回归模型</p>
 <p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
-<div id="a842d803" class="cell" data-execution_count="3">
+<div id="a842d803" class="cell" data-execution_count="15">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
 background-color: null;
 font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
@@ -177,7 +177,7 @@ font-style: inherit;">#plt.style.use('./deeplearning.mplstyle')</span></span></c
 </tbody>
 </table>
 <p>接下来让模型根据房屋面积预测房价。</p>
-<div id="7259fa1a" class="cell" data-execution_count="5">
+<div id="7259fa1a" class="cell" data-execution_count="16">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># x_train 是输入：房屋面积</span></span>
@@ -218,7 +218,7 @@ y_train: [300. 500.]</code></pre>
 <section id="训练样本的数量" class="level2">
 <h2 class="anchored" data-anchor-id="训练样本的数量">训练样本的数量</h2>
 <p>训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 <code>m</code> 表示样本数量。</p>
-<div id="1ea40335" class="cell" data-execution_count="6">
+<div id="1ea40335" class="cell" data-execution_count="17">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># m表示训练样本的数量</span></span>
@@ -259,7 +259,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 </div>
 </div>
 <p>用len()再数一次样本，和x_train.shape[0]做的是同一件事</p>
-<div id="c5cd1efc" class="cell" data-execution_count="7">
+<div id="c5cd1efc" class="cell" data-execution_count="18">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># m表示训练样本数量</span></span>
@@ -287,7 +287,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 <section id="查看一个训练样本" class="level2">
 <h2 class="anchored" data-anchor-id="查看一个训练样本">查看一个训练样本</h2>
 <p>Python 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。</p>
-<div id="7a18b789" class="cell" data-execution_count="8">
+<div id="7a18b789" class="cell" data-execution_count="19">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1">i<span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
@@ -326,7 +326,7 @@ font-style: inherit;">)"</span>)</span></code></pre></div></div>
 <section id="绘制训练数据" class="level2">
 <h2 class="anchored" data-anchor-id="绘制训练数据">绘制训练数据</h2>
 <p>横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本</p>
-<div id="af5e5d1b" class="cell" data-execution_count="9">
+<div id="af5e5d1b" class="cell" data-execution_count="20">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><span class="co" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;"># 画出训练数据点：红色叉号</span></span>
@@ -370,7 +370,7 @@ font-style: inherit;"># 显示图表</span></span>
 <h2 class="anchored" data-anchor-id="设置模型参数">设置模型参数</h2>
 <p>线性模型的公式是 <img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x)=wx+b">。</p>
 <p>先给参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 设定初始值，用模型计算预测结果。</p>
-<div id="6bbe8ab4" class="cell" data-execution_count="10">
+<div id="6bbe8ab4" class="cell" data-execution_count="21">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1">w <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
@@ -403,7 +403,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 </div>
 </div>
 <p>手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：</p>
-<div id="33757e05" class="cell" data-execution_count="11">
+<div id="33757e05" class="cell" data-execution_count="22">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1">prediction_0 <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> w <span class="op" style="color: #5E5E5E;
@@ -451,7 +451,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 </div>
 </div>
 <p>写成可重复使用的函数</p>
-<div id="acf1ef55" class="cell" data-execution_count="12">
+<div id="acf1ef55" class="cell" data-execution_count="23">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><span class="kw" style="color: #003B4F;
 background-color: null;
 font-weight: bold;
@@ -499,7 +499,7 @@ background-color: null;
 font-weight: bold;
 font-style: inherit;">return</span> f_wb</span></code></pre></div></div>
 </div>
-<div id="290138ca" class="cell" data-execution_count="13">
+<div id="290138ca" class="cell" data-execution_count="24">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1">tmp_f_wb <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> compute_model_output(x_train, w, b)</span>
@@ -556,7 +556,7 @@ font-style: inherit;">"Price (1000 $)"</span>)</span>
 </div>
 </div>
 </div>
-<div id="b33d124d" class="cell" data-execution_count="14">
+<div id="b33d124d" class="cell" data-execution_count="25">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1">w <span class="op" style="color: #5E5E5E;
 background-color: null;
 font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
@@ -603,7 +603,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
  ]]></description>
   <category>机器学习，课程笔记</category>
   <guid>https://zlx0613.github.io/posts/machine-learning-1/</guid>
-  <pubDate>Sun, 06 Dec 2026 13:58:13 GMT</pubDate>
+  <pubDate>Sun, 06 Dec 2026 14:18:48 GMT</pubDate>
 </item>
 </channel>
 </rss>

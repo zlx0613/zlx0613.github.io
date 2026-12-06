@@ -60,7 +60,7 @@
     "href": "index.html",
     "title": "zlx Machine Learning Lab",
     "section": "",
-    "text": "LEARN · CREATE · REMEMBER\n    zlx Machine Learning Lab\n    把好奇写成笔记，把想法变成代码。\n    \n      开始阅读 ↓\n       GitHub\n    \n  \n\n\n\n\n  \n  \n  zlx0613\n  你好，欢迎来到我的学习小站。\n  在这里记录学习、代码与日常，慢慢积累自己的答案。\n   GitHub\n  \n    —文章\n    —分类\n  \n\n\n  小站导航\n   阅读文章 →\n   关于我 →\n   RSS 订阅 →\n\n\n\nMY JOURNAL最近的记录\n分类载入中…\n这个分类暂时没有文章。\n\n\n\n\n\n机器学习笔记01：监督学习\n\n\n\n机器学习，课程笔记\n\n\n\n\n监督学习的随笔笔记，例子与疑问\n\n\n\n\n\n\n\n\n\n\n我的第一篇博客：从零搭建个人博客\n\n\n\n博客\n\n学习记录\n\n\n\n\n\n\n\n\n\n\n\n2026-11-25\n\n\n\n\n\n无匹配项\n\n\n\n\n  站点统计\n  \n     文章—\n     分类—\n     写作第— 天\n     最近发布—\n  \n\n\n  此刻\n  --:--:--\n  \n  北京时间 · UTC+8\n\n\n  \n    ‹\n    \n    ›\n  \n  一二三四五六日\n  \n   有文章的日期回到本月\n\n\n\nzlx0613 · 记录学习，保持好奇 Built with Quarto"
+    "text": "LEARN · CREATE · REMEMBER\n    zlx Machine Learning Lab\n    把好奇写成笔记，把想法变成代码。\n    \n      开始阅读 ↓\n       GitHub\n    \n  \n\n\n\n\n  \n  \n  zlx0613\n  你好，欢迎来到我的学习小站。\n  在这里记录学习、代码与日常，慢慢积累自己的答案。\n   GitHub\n  \n    —文章\n    —分类\n  \n\n\n  小站导航\n   阅读文章 →\n   关于我 →\n   RSS 订阅 →\n\n\n\nMY JOURNAL最近的记录\n分类载入中…\n这个分类暂时没有文章。\n\n\n\n\n\n机器学习笔记01\n\n\n\n机器学习，课程笔记\n\n\n\n\n监督学习,无监督学习，线性回归模型及代码\n\n\n\n\n\n\n\n\n\n\n我的第一篇博客：从零搭建个人博客\n\n\n\n博客\n\n学习记录\n\n\n\n\n\n\n\n\n\n\n\n2026-11-25\n\n\n\n\n\n无匹配项\n\n\n\n\n  站点统计\n  \n     文章—\n     分类—\n     写作第— 天\n     最近发布—\n  \n\n\n  此刻\n  --:--:--\n  \n  北京时间 · UTC+8\n\n\n  \n    ‹\n    \n    ›\n  \n  一二三四五六日\n  \n   有文章的日期回到本月\n\n\n\nzlx0613 · 记录学习，保持好奇 Built with Quarto"
   },
   {
     "objectID": "about.html",
@@ -114,63 +114,63 @@
   {
     "objectID": "posts/machine-learning-1/index.html",
     "href": "posts/machine-learning-1/index.html",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "",
     "text": "[x]监督学习\n[x]无监督学习\n[x]线性回归模型"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#学习进度",
     "href": "posts/machine-learning-1/index.html#学习进度",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "",
     "text": "[x]监督学习\n[x]无监督学习\n[x]线性回归模型"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#监督学习",
     "href": "posts/machine-learning-1/index.html#监督学习",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "1. 监督学习",
     "text": "1. 监督学习\n监督学习的两大类型：回归（regression）和分类（classification） ### 回归类型的应用\n从无数可能的数字中输出预测数字，例如预测房价 ### 分类类型的应用\n从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件 ## 2. 无监督学习\n机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构 ### 聚类算法\n接受没有标签的数据，并尝试自动将其分组到簇中 ### 异常检测\n\n降维技术\n将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失 ## 3. 线性回归模型\n相对简单容易处理,作为基础过度到复杂的非线性模型"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#完整实验过程",
     "href": "posts/machine-learning-1/index.html#完整实验过程",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "完整实验过程",
     "text": "完整实验过程\n下面是我在 Notebook 中完成的实验，包含笔记、代码和运行结果。\n\n##线性回归模型\n这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库\n\nimport numpy as np\nimport matplotlib.pyplot as plt\n#plt.style.use('./deeplearning.mplstyle')\n\n\n问题描述\n我们用两套房屋的数据来练习线性回归：\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1.0\n300\n\n\n2.0\n500\n\n\n\n接下来让模型根据房屋面积预测房价。\n\n# x_train 是输入：房屋面积\n# y_train 是输出：房屋价格\nx_train = np.array([1.0, 2.0])\ny_train = np.array([300.0, 500.0])\n\nprint(f\"x_train:\", x_train)\nprint(f\"y_train:\", y_train)\n\nx_train: [1. 2.]\ny_train: [300. 500.]\n\n\n\n\n训练样本的数量\n训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 m 表示样本数量。\n\n# m表示训练样本的数量\nprint(f\"x_train: {x_train.shape[0]}\")\nm = x_train.shape[0]\nprint(f\"训练样本的数量是: {m}\")\n\nx_train: 2\n训练样本的数量是: 2\n\n\n用len()再数一次样本，和x_train.shape[0]做的是同一件事\n\n# m表示训练样本数量\nm = len(x_train)\nprint(f\"训练样本的数量是：{m}\")\n\n训练样本的数量是：2\n\n\n\n\n查看一个训练样本\nPython 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。\n\ni=0 #把i改成1，就能看到第二个训练样本的面积和价格\nx_i=x_train[i]\ny_i=y_train[i]\nprint(f\"(x^i, y^i) = ({x_i}, {y_i})\")\n\n(x^i, y^i) = (1.0, 300.0)\n\n\n\n\n绘制训练数据\n横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本\n\n# 画出训练数据点：红色叉号\nplt.scatter(x_train, y_train, marker='x', c='r')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\n\n# 显示图表\nplt.show()\n\n\n\n\n\n\n\n\n\n\n设置模型参数\n线性模型的公式是 \\(f_{w,b}(x)=wx+b\\)。\n先给参数 \\(w\\) 和 \\(b\\) 设定初始值，用模型计算预测结果。\n\nw = 100\nb = 100\nprint(f\"w = {w}, b = {b}\")\n\nw = 100, b = 100\n\n\n手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：\n\nprediction_0 = w * x_train[0] + b\nprediction_1 = w * x_train[1] + b\n\nprint(f\"第 1 套房的预测价格：{prediction_0}\")\nprint(f\"第 2 套房的预测价格：{prediction_1}\")\n\n第 1 套房的预测价格：200.0\n第 2 套房的预测价格：300.0\n\n\n写成可重复使用的函数\n\ndef compute_model_output(x, w, b):\n    \"\"\"\n    计算线性模型对每个输入的预测值。\n    x 是输入数据，w 和 b 是模型参数。\n    \"\"\"\n    m = x.shape[0]\n    f_wb = np.zeros(m)\n\n    for i in range(m):\n        f_wb[i] = w * x[i] + b\n\n    return f_wb\n\n\ntmp_f_wb = compute_model_output(x_train, w, b)\n\n#画出模型预测的直线\nplt.plot(x_train, tmp_f_wb, c='b', label='Our Prediction')\n\n#画出真实数据点\nplt.scatter(x_train, y_train, marker='x', c='r', label='Actual Values')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\nw = 200\nb = 100\nx_i = 1.2\ncost_1200sqft = w * x_i + b\nprint(f\"房屋面积为 1200 平方英尺的预测价格：{cost_1200sqft}\")\n\n房屋面积为 1200 平方英尺的预测价格：340.0\n\n\n\n资源: 问题描述"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#问题描述",
     "href": "posts/machine-learning-1/index.html#问题描述",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "问题描述",
     "text": "问题描述\n我们用两套房屋的数据来练习线性回归：\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1.0\n300\n\n\n2.0\n500\n\n\n\n接下来让模型根据房屋面积预测房价。\n\n# x_train 是输入：房屋面积\n# y_train 是输出：房屋价格\nx_train = np.array([1.0, 2.0])\ny_train = np.array([300.0, 500.0])\n\nprint(f\"x_train:\", x_train)\nprint(f\"y_train:\", y_train)\n\nx_train: [1. 2.]\ny_train: [300. 500.]"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#训练样本的数量",
     "href": "posts/machine-learning-1/index.html#训练样本的数量",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "训练样本的数量",
     "text": "训练样本的数量\n训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 m 表示样本数量。\n\n# m表示训练样本的数量\nprint(f\"x_train: {x_train.shape[0]}\")\nm = x_train.shape[0]\nprint(f\"训练样本的数量是: {m}\")\n\nx_train: 2\n训练样本的数量是: 2\n\n\n用len()再数一次样本，和x_train.shape[0]做的是同一件事\n\n# m表示训练样本数量\nm = len(x_train)\nprint(f\"训练样本的数量是：{m}\")\n\n训练样本的数量是：2"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#查看一个训练样本",
     "href": "posts/machine-learning-1/index.html#查看一个训练样本",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "查看一个训练样本",
     "text": "查看一个训练样本\nPython 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。\n\ni=0 #把i改成1，就能看到第二个训练样本的面积和价格\nx_i=x_train[i]\ny_i=y_train[i]\nprint(f\"(x^i, y^i) = ({x_i}, {y_i})\")\n\n(x^i, y^i) = (1.0, 300.0)"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#绘制训练数据",
     "href": "posts/machine-learning-1/index.html#绘制训练数据",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "绘制训练数据",
     "text": "绘制训练数据\n横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本\n\n# 画出训练数据点：红色叉号\nplt.scatter(x_train, y_train, marker='x', c='r')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\n\n# 显示图表\nplt.show()"
   },
   {
     "objectID": "posts/machine-learning-1/index.html#设置模型参数",
     "href": "posts/machine-learning-1/index.html#设置模型参数",
-    "title": "机器学习笔记01：监督学习",
+    "title": "机器学习笔记01",
     "section": "设置模型参数",
     "text": "设置模型参数\n线性模型的公式是 \\(f_{w,b}(x)=wx+b\\)。\n先给参数 \\(w\\) 和 \\(b\\) 设定初始值，用模型计算预测结果。\n\nw = 100\nb = 100\nprint(f\"w = {w}, b = {b}\")\n\nw = 100, b = 100\n\n\n手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：\n\nprediction_0 = w * x_train[0] + b\nprediction_1 = w * x_train[1] + b\n\nprint(f\"第 1 套房的预测价格：{prediction_0}\")\nprint(f\"第 2 套房的预测价格：{prediction_1}\")\n\n第 1 套房的预测价格：200.0\n第 2 套房的预测价格：300.0\n\n\n写成可重复使用的函数\n\ndef compute_model_output(x, w, b):\n    \"\"\"\n    计算线性模型对每个输入的预测值。\n    x 是输入数据，w 和 b 是模型参数。\n    \"\"\"\n    m = x.shape[0]\n    f_wb = np.zeros(m)\n\n    for i in range(m):\n        f_wb[i] = w * x[i] + b\n\n    return f_wb\n\n\ntmp_f_wb = compute_model_output(x_train, w, b)\n\n#画出模型预测的直线\nplt.plot(x_train, tmp_f_wb, c='b', label='Our Prediction')\n\n#画出真实数据点\nplt.scatter(x_train, y_train, marker='x', c='r', label='Actual Values')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\nw = 200\nb = 100\nx_i = 1.2\ncost_1200sqft = w * x_i + b\nprint(f\"房屋面积为 1200 平方英尺的预测价格：{cost_1200sqft}\")\n\n房屋面积为 1200 平方英尺的预测价格：340.0"
   }
