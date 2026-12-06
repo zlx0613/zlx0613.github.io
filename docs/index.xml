@@ -123,16 +123,34 @@ font-style: inherit;">python</span> hello.py</span></code></pre></div></div>
 </section>
 <section id="监督学习" class="level2">
 <h2 class="anchored" data-anchor-id="监督学习">1. 监督学习</h2>
-<p>监督学习的两大类型：回归（regression）和分类（classification） ### 回归类型的应用</p>
-<p>从无数可能的数字中输出预测数字，例如预测房价 ### 分类类型的应用</p>
-<p>从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件 ## 2. 无监督学习</p>
-<p>机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构 ### 聚类算法</p>
-<p>接受没有标签的数据，并尝试自动将其分组到簇中 ### 异常检测</p>
+<p>监督学习的两大类型：回归（regression）和分类（classification）</p>
+<section id="回归类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="回归类型的应用">回归类型的应用</h3>
+<p>从无数可能的数字中输出预测数字，例如预测房价</p>
+</section>
+<section id="分类类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="分类类型的应用">分类类型的应用</h3>
+<p>从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件</p>
+</section>
+</section>
+<section id="无监督学习" class="level2">
+<h2 class="anchored" data-anchor-id="无监督学习">2. 无监督学习</h2>
+<p>机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构</p>
+<section id="聚类算法" class="level3">
+<h3 class="anchored" data-anchor-id="聚类算法">聚类算法</h3>
+<p>接受没有标签的数据，并尝试自动将其分组到簇中</p>
+</section>
+<section id="异常检测" class="level3">
+<h3 class="anchored" data-anchor-id="异常检测">异常检测</h3>
+</section>
 <section id="降维技术" class="level3">
 <h3 class="anchored" data-anchor-id="降维技术">降维技术</h3>
-<p>将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失 ## 3. 线性回归模型</p>
-<p>相对简单容易处理,作为基础过度到复杂的非线性模型</p>
+<p>将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失</p>
 </section>
+</section>
+<section id="线性回归模型" class="level2">
+<h2 class="anchored" data-anchor-id="线性回归模型">3. 线性回归模型</h2>
+<p>相对简单容易处理,作为基础过度到复杂的非线性模型</p>
 </section>
 <section id="完整实验过程" class="level2">
 <h2 class="anchored" data-anchor-id="完整实验过程">完整实验过程</h2>
@@ -140,21 +158,6 @@ font-style: inherit;">python</span> hello.py</span></code></pre></div></div>
 <div class="quarto-embed-nb-cell">
 <p>##线性回归模型</p>
 <p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
-<div id="a842d803" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> numpy <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">as</span> np</span>
-<span id="cb1-2"><span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">import</span> matplotlib.pyplot <span class="im" style="color: #00769E;
-background-color: null;
-font-style: inherit;">as</span> plt</span>
-<span id="cb1-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#plt.style.use('./deeplearning.mplstyle')</span></span></code></pre></div></div>
-</div>
 <section id="问题描述" class="level2">
 <h2 class="anchored" data-anchor-id="问题描述">问题描述</h2>
 <p>我们用两套房屋的数据来练习线性回归：</p>
@@ -178,37 +181,6 @@ font-style: inherit;">#plt.style.use('./deeplearning.mplstyle')</span></span></c
 </table>
 <p>接下来让模型根据房屋面积预测房价。</p>
 <div id="7259fa1a" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># x_train 是输入：房屋面积</span></span>
-<span id="cb2-2"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># y_train 是输出：房屋价格</span></span>
-<span id="cb2-3">x_train <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.0</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">2.0</span>])</span>
-<span id="cb2-4">y_train <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> np.array([<span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">300.0</span>, <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">500.0</span>])</span>
-<span id="cb2-5"></span>
-<span id="cb2-6"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"x_train:"</span>, x_train)</span>
-<span id="cb2-7"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"y_train:"</span>, y_train)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x_train: [1. 2.]
 y_train: [300. 500.]</code></pre>
@@ -219,40 +191,6 @@ y_train: [300. 500.]</code></pre>
 <h2 class="anchored" data-anchor-id="训练样本的数量">训练样本的数量</h2>
 <p>训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 <code>m</code> 表示样本数量。</p>
 <div id="1ea40335" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># m表示训练样本的数量</span></span>
-<span id="cb4-2"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"x_train: </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>x_train<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">.</span>shape[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>]<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb4-3">m <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> x_train.shape[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>]</span>
-<span id="cb4-4"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"训练样本的数量是: </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>m<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x_train: 2
 训练样本的数量是: 2</code></pre>
@@ -260,25 +198,6 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 </div>
 <p>用len()再数一次样本，和x_train.shape[0]做的是同一件事</p>
 <div id="c5cd1efc" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># m表示训练样本数量</span></span>
-<span id="cb6-2">m <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">len</span>(x_train)</span>
-<span id="cb6-3"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"训练样本的数量是：</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>m<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>训练样本的数量是：2</code></pre>
 </div>
@@ -288,36 +207,6 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="查看一个训练样本">查看一个训练样本</h2>
 <p>Python 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。</p>
 <div id="7a18b789" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1">i<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span> <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#把i改成1，就能看到第二个训练样本的面积和价格</span></span>
-<span id="cb8-2">x_i<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>x_train[i]</span>
-<span id="cb8-3">y_i<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span>y_train[i]</span>
-<span id="cb8-4"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"(x^i, y^i) = (</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>x_i<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">, </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>y_i<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">)"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(x^i, y^i) = (1.0, 300.0)</code></pre>
 </div>
@@ -327,36 +216,6 @@ font-style: inherit;">)"</span>)</span></code></pre></div></div>
 <h2 class="anchored" data-anchor-id="绘制训练数据">绘制训练数据</h2>
 <p>横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本</p>
 <div id="af5e5d1b" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 画出训练数据点：红色叉号</span></span>
-<span id="cb10-2">plt.scatter(x_train, y_train, marker<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'x'</span>, c<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'r'</span>)</span>
-<span id="cb10-3"></span>
-<span id="cb10-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 设置图表标题和坐标轴标签</span></span>
-<span id="cb10-5">plt.title(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Housing Prices"</span>)</span>
-<span id="cb10-6">plt.xlabel(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Size (1000 sqft)"</span>)</span>
-<span id="cb10-7">plt.ylabel(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Price (1000 $)"</span>)</span>
-<span id="cb10-8"></span>
-<span id="cb10-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 显示图表</span></span>
-<span id="cb10-10">plt.show()</span></code></pre></div></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -371,183 +230,19 @@ font-style: inherit;"># 显示图表</span></span>
 <p>线性模型的公式是 <img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x)=wx+b">。</p>
 <p>先给参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 设定初始值，用模型计算预测结果。</p>
 <div id="6bbe8ab4" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1">w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span></span>
-<span id="cb11-2">b <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span></span>
-<span id="cb11-3"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"w = </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>w<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">, b = </span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>b<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>w = 100, b = 100</code></pre>
 </div>
 </div>
 <p>手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：</p>
 <div id="33757e05" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1">prediction_0 <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> x_train[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>] <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b</span>
-<span id="cb13-2">prediction_1 <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> x_train[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1</span>] <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b</span>
-<span id="cb13-3"></span>
-<span id="cb13-4"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"第 1 套房的预测价格：</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>prediction_0<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span>
-<span id="cb13-5"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"第 2 套房的预测价格：</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>prediction_1<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>第 1 套房的预测价格：200.0
 第 2 套房的预测价格：300.0</code></pre>
 </div>
 </div>
 <p>写成可重复使用的函数</p>
-<div id="acf1ef55" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">def</span> compute_model_output(x, w, b):</span>
-<span id="cb15-2">    <span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">"""</span></span>
-<span id="cb15-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">    计算线性模型对每个输入的预测值。</span></span>
-<span id="cb15-4"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">    x 是输入数据，w 和 b 是模型参数。</span></span>
-<span id="cb15-5"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">    """</span></span>
-<span id="cb15-6">    m <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> x.shape[<span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">0</span>]</span>
-<span id="cb15-7">    f_wb <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> np.zeros(m)</span>
-<span id="cb15-8"></span>
-<span id="cb15-9">    <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">for</span> i <span class="kw" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">in</span> <span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">range</span>(m):</span>
-<span id="cb15-10">        f_wb[i] <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> x[i] <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b</span>
-<span id="cb15-11"></span>
-<span id="cb15-12">    <span class="cf" style="color: #003B4F;
-background-color: null;
-font-weight: bold;
-font-style: inherit;">return</span> f_wb</span></code></pre></div></div>
-</div>
 <div id="290138ca" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1">tmp_f_wb <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> compute_model_output(x_train, w, b)</span>
-<span id="cb16-2"></span>
-<span id="cb16-3"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#画出模型预测的直线</span></span>
-<span id="cb16-4">plt.plot(x_train, tmp_f_wb, c<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'b'</span>, label<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Our Prediction'</span>)</span>
-<span id="cb16-5"></span>
-<span id="cb16-6"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">#画出真实数据点</span></span>
-<span id="cb16-7">plt.scatter(x_train, y_train, marker<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'x'</span>, c<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'r'</span>, label<span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span><span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">'Actual Values'</span>)</span>
-<span id="cb16-8"></span>
-<span id="cb16-9"><span class="co" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;"># 设置图表标题和坐标轴标签</span></span>
-<span id="cb16-10">plt.title(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Housing Prices"</span>)</span>
-<span id="cb16-11">plt.xlabel(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Size (1000 sqft)"</span>)</span>
-<span id="cb16-12">plt.ylabel(<span class="st" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"Price (1000 $)"</span>)</span>
-<span id="cb16-13">plt.legend()</span>
-<span id="cb16-14">plt.show()</span></code></pre></div></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -557,39 +252,6 @@ font-style: inherit;">"Price (1000 $)"</span>)</span>
 </div>
 </div>
 <div id="b33d124d" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1">w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">200</span></span>
-<span id="cb17-2">b <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="dv" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">100</span></span>
-<span id="cb17-3">x_i <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> <span class="fl" style="color: #AD0000;
-background-color: null;
-font-style: inherit;">1.2</span></span>
-<span id="cb17-4">cost_1200sqft <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">=</span> w <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">*</span> x_i <span class="op" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">+</span> b</span>
-<span id="cb17-5"><span class="bu" style="color: null;
-background-color: null;
-font-style: inherit;">print</span>(<span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">f"房屋面积为 1200 平方英尺的预测价格：</span><span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">{</span>cost_1200sqft<span class="sc" style="color: #5E5E5E;
-background-color: null;
-font-style: inherit;">}</span><span class="ss" style="color: #20794D;
-background-color: null;
-font-style: inherit;">"</span>)</span></code></pre></div></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>房屋面积为 1200 平方英尺的预测价格：340.0</code></pre>
 </div>
@@ -603,7 +265,7 @@ font-style: inherit;">"</span>)</span></code></pre></div></div>
  ]]></description>
   <category>机器学习，课程笔记</category>
   <guid>https://zlx0613.github.io/posts/machine-learning-1/</guid>
-  <pubDate>Sun, 06 Dec 2026 14:18:48 GMT</pubDate>
+  <pubDate>Sun, 06 Dec 2026 14:53:37 GMT</pubDate>
 </item>
 </channel>
 </rss>

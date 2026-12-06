@@ -28,41 +28,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -232,8 +197,16 @@ window.Quarto = {
   <li><a href="#学习进度" id="toc-学习进度" class="nav-link active" data-scroll-target="#学习进度">学习进度</a></li>
   <li><a href="#监督学习" id="toc-监督学习" class="nav-link" data-scroll-target="#监督学习">1. 监督学习</a>
   <ul class="collapse">
+  <li><a href="#回归类型的应用" id="toc-回归类型的应用" class="nav-link" data-scroll-target="#回归类型的应用">回归类型的应用</a></li>
+  <li><a href="#分类类型的应用" id="toc-分类类型的应用" class="nav-link" data-scroll-target="#分类类型的应用">分类类型的应用</a></li>
+  </ul></li>
+  <li><a href="#无监督学习" id="toc-无监督学习" class="nav-link" data-scroll-target="#无监督学习">2. 无监督学习</a>
+  <ul class="collapse">
+  <li><a href="#聚类算法" id="toc-聚类算法" class="nav-link" data-scroll-target="#聚类算法">聚类算法</a></li>
+  <li><a href="#异常检测" id="toc-异常检测" class="nav-link" data-scroll-target="#异常检测">异常检测</a></li>
   <li><a href="#降维技术" id="toc-降维技术" class="nav-link" data-scroll-target="#降维技术">降维技术</a></li>
   </ul></li>
+  <li><a href="#线性回归模型" id="toc-线性回归模型" class="nav-link" data-scroll-target="#线性回归模型">3. 线性回归模型</a></li>
   <li><a href="#完整实验过程" id="toc-完整实验过程" class="nav-link" data-scroll-target="#完整实验过程">完整实验过程</a></li>
   </ul>
 <div class="quarto-alternate-notebooks"><h2>笔记本</h2><ul><li><a href="..\..\experiments\machine-learning-1-preview.html"><i class="bi bi-journal-code"></i>问题描述</a></li></ul></div></nav>
@@ -255,16 +228,34 @@ window.Quarto = {
 </section>
 <section id="监督学习" class="level2">
 <h2 class="anchored" data-anchor-id="监督学习">1. 监督学习</h2>
-<p>监督学习的两大类型：回归（regression）和分类（classification） ### 回归类型的应用</p>
-<p>从无数可能的数字中输出预测数字，例如预测房价 ### 分类类型的应用</p>
-<p>从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件 ## 2. 无监督学习</p>
-<p>机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构 ### 聚类算法</p>
-<p>接受没有标签的数据，并尝试自动将其分组到簇中 ### 异常检测</p>
+<p>监督学习的两大类型：回归（regression）和分类（classification）</p>
+<section id="回归类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="回归类型的应用">回归类型的应用</h3>
+<p>从无数可能的数字中输出预测数字，例如预测房价</p>
+</section>
+<section id="分类类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="分类类型的应用">分类类型的应用</h3>
+<p>从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件</p>
+</section>
+</section>
+<section id="无监督学习" class="level2">
+<h2 class="anchored" data-anchor-id="无监督学习">2. 无监督学习</h2>
+<p>机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构</p>
+<section id="聚类算法" class="level3">
+<h3 class="anchored" data-anchor-id="聚类算法">聚类算法</h3>
+<p>接受没有标签的数据，并尝试自动将其分组到簇中</p>
+</section>
+<section id="异常检测" class="level3">
+<h3 class="anchored" data-anchor-id="异常检测">异常检测</h3>
+</section>
 <section id="降维技术" class="level3">
 <h3 class="anchored" data-anchor-id="降维技术">降维技术</h3>
-<p>将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失 ## 3. 线性回归模型</p>
-<p>相对简单容易处理,作为基础过度到复杂的非线性模型</p>
+<p>将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失</p>
 </section>
+</section>
+<section id="线性回归模型" class="level2">
+<h2 class="anchored" data-anchor-id="线性回归模型">3. 线性回归模型</h2>
+<p>相对简单容易处理,作为基础过度到复杂的非线性模型</p>
 </section>
 <section id="完整实验过程" class="level2">
 <h2 class="anchored" data-anchor-id="完整实验过程">完整实验过程</h2>
@@ -272,11 +263,6 @@ window.Quarto = {
 <div class="quarto-embed-nb-cell">
 <p>##线性回归模型</p>
 <p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
-<div id="a842d803" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
-<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="co">#plt.style.use('./deeplearning.mplstyle')</span></span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <section id="问题描述" class="level2">
 <h2 class="anchored" data-anchor-id="问题描述">问题描述</h2>
 <p>我们用两套房屋的数据来练习线性回归：</p>
@@ -300,13 +286,6 @@ window.Quarto = {
 </table>
 <p>接下来让模型根据房屋面积预测房价。</p>
 <div id="7259fa1a" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="co"># x_train 是输入：房屋面积</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="co"># y_train 是输出：房屋价格</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a>x_train <span class="op">=</span> np.array([<span class="fl">1.0</span>, <span class="fl">2.0</span>])</span>
-<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a>y_train <span class="op">=</span> np.array([<span class="fl">300.0</span>, <span class="fl">500.0</span>])</span>
-<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a></span>
-<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a><span class="bu">print</span>(<span class="ss">f"x_train:"</span>, x_train)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="bu">print</span>(<span class="ss">f"y_train:"</span>, y_train)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x_train: [1. 2.]
 y_train: [300. 500.]</code></pre>
@@ -317,10 +296,6 @@ y_train: [300. 500.]</code></pre>
 <h2 class="anchored" data-anchor-id="训练样本的数量">训练样本的数量</h2>
 <p>训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 <code>m</code> 表示样本数量。</p>
 <div id="1ea40335" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a><span class="co"># m表示训练样本的数量</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a><span class="bu">print</span>(<span class="ss">f"x_train: </span><span class="sc">{</span>x_train<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-label="3"></a>m <span class="op">=</span> x_train.shape[<span class="dv">0</span>]</span>
-<span id="cb4-4"><a href="#cb4-4" aria-label="4"></a><span class="bu">print</span>(<span class="ss">f"训练样本的数量是: </span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>x_train: 2
 训练样本的数量是: 2</code></pre>
@@ -328,9 +303,6 @@ y_train: [300. 500.]</code></pre>
 </div>
 <p>用len()再数一次样本，和x_train.shape[0]做的是同一件事</p>
 <div id="c5cd1efc" class="cell" data-execution_count="18">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># m表示训练样本数量</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>m <span class="op">=</span> <span class="bu">len</span>(x_train)</span>
-<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"训练样本的数量是：</span><span class="sc">{</span>m<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>训练样本的数量是：2</code></pre>
 </div>
@@ -340,10 +312,6 @@ y_train: [300. 500.]</code></pre>
 <h2 class="anchored" data-anchor-id="查看一个训练样本">查看一个训练样本</h2>
 <p>Python 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。</p>
 <div id="7a18b789" class="cell" data-execution_count="19">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-label="1"></a>i<span class="op">=</span><span class="dv">0</span> <span class="co">#把i改成1，就能看到第二个训练样本的面积和价格</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-label="2"></a>x_i<span class="op">=</span>x_train[i]</span>
-<span id="cb8-3"><a href="#cb8-3" aria-label="3"></a>y_i<span class="op">=</span>y_train[i]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-label="4"></a><span class="bu">print</span>(<span class="ss">f"(x^i, y^i) = (</span><span class="sc">{</span>x_i<span class="sc">}</span><span class="ss">, </span><span class="sc">{</span>y_i<span class="sc">}</span><span class="ss">)"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>(x^i, y^i) = (1.0, 300.0)</code></pre>
 </div>
@@ -353,16 +321,6 @@ y_train: [300. 500.]</code></pre>
 <h2 class="anchored" data-anchor-id="绘制训练数据">绘制训练数据</h2>
 <p>横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本</p>
 <div id="af5e5d1b" class="cell" data-execution_count="20">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a href="#cb10-1" aria-label="1"></a><span class="co"># 画出训练数据点：红色叉号</span></span>
-<span id="cb10-2"><a href="#cb10-2" aria-label="2"></a>plt.scatter(x_train, y_train, marker<span class="op">=</span><span class="st">'x'</span>, c<span class="op">=</span><span class="st">'r'</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-label="3"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-label="4"></a><span class="co"># 设置图表标题和坐标轴标签</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-label="5"></a>plt.title(<span class="st">"Housing Prices"</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-label="6"></a>plt.xlabel(<span class="st">"Size (1000 sqft)"</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-label="7"></a>plt.ylabel(<span class="st">"Price (1000 $)"</span>)</span>
-<span id="cb10-8"><a href="#cb10-8" aria-label="8"></a></span>
-<span id="cb10-9"><a href="#cb10-9" aria-label="9"></a><span class="co"># 显示图表</span></span>
-<span id="cb10-10"><a href="#cb10-10" aria-label="10"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -377,55 +335,19 @@ y_train: [300. 500.]</code></pre>
 <p>线性模型的公式是 <span class="math inline">\(f_{w,b}(x)=wx+b\)</span>。</p>
 <p>先给参数 <span class="math inline">\(w\)</span> 和 <span class="math inline">\(b\)</span> 设定初始值，用模型计算预测结果。</p>
 <div id="6bbe8ab4" class="cell" data-execution_count="21">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-label="1"></a>w <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-label="2"></a>b <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-label="3"></a><span class="bu">print</span>(<span class="ss">f"w = </span><span class="sc">{</span>w<span class="sc">}</span><span class="ss">, b = </span><span class="sc">{</span>b<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>w = 100, b = 100</code></pre>
 </div>
 </div>
 <p>手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：</p>
 <div id="33757e05" class="cell" data-execution_count="22">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-label="1"></a>prediction_0 <span class="op">=</span> w <span class="op">*</span> x_train[<span class="dv">0</span>] <span class="op">+</span> b</span>
-<span id="cb13-2"><a href="#cb13-2" aria-label="2"></a>prediction_1 <span class="op">=</span> w <span class="op">*</span> x_train[<span class="dv">1</span>] <span class="op">+</span> b</span>
-<span id="cb13-3"><a href="#cb13-3" aria-label="3"></a></span>
-<span id="cb13-4"><a href="#cb13-4" aria-label="4"></a><span class="bu">print</span>(<span class="ss">f"第 1 套房的预测价格：</span><span class="sc">{</span>prediction_0<span class="sc">}</span><span class="ss">"</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-label="5"></a><span class="bu">print</span>(<span class="ss">f"第 2 套房的预测价格：</span><span class="sc">{</span>prediction_1<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>第 1 套房的预测价格：200.0
 第 2 套房的预测价格：300.0</code></pre>
 </div>
 </div>
 <p>写成可重复使用的函数</p>
-<div id="acf1ef55" class="cell" data-execution_count="23">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb15-1"><a href="#cb15-1" aria-label="1"></a><span class="kw">def</span> compute_model_output(x, w, b):</span>
-<span id="cb15-2"><a href="#cb15-2" aria-label="2"></a>    <span class="co">"""</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-label="3"></a><span class="co">    计算线性模型对每个输入的预测值。</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-label="4"></a><span class="co">    x 是输入数据，w 和 b 是模型参数。</span></span>
-<span id="cb15-5"><a href="#cb15-5" aria-label="5"></a><span class="co">    """</span></span>
-<span id="cb15-6"><a href="#cb15-6" aria-label="6"></a>    m <span class="op">=</span> x.shape[<span class="dv">0</span>]</span>
-<span id="cb15-7"><a href="#cb15-7" aria-label="7"></a>    f_wb <span class="op">=</span> np.zeros(m)</span>
-<span id="cb15-8"><a href="#cb15-8" aria-label="8"></a></span>
-<span id="cb15-9"><a href="#cb15-9" aria-label="9"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):</span>
-<span id="cb15-10"><a href="#cb15-10" aria-label="10"></a>        f_wb[i] <span class="op">=</span> w <span class="op">*</span> x[i] <span class="op">+</span> b</span>
-<span id="cb15-11"><a href="#cb15-11" aria-label="11"></a></span>
-<span id="cb15-12"><a href="#cb15-12" aria-label="12"></a>    <span class="cf">return</span> f_wb</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div id="290138ca" class="cell" data-execution_count="24">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-label="1"></a>tmp_f_wb <span class="op">=</span> compute_model_output(x_train, w, b)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-label="2"></a></span>
-<span id="cb16-3"><a href="#cb16-3" aria-label="3"></a><span class="co">#画出模型预测的直线</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-label="4"></a>plt.plot(x_train, tmp_f_wb, c<span class="op">=</span><span class="st">'b'</span>, label<span class="op">=</span><span class="st">'Our Prediction'</span>)</span>
-<span id="cb16-5"><a href="#cb16-5" aria-label="5"></a></span>
-<span id="cb16-6"><a href="#cb16-6" aria-label="6"></a><span class="co">#画出真实数据点</span></span>
-<span id="cb16-7"><a href="#cb16-7" aria-label="7"></a>plt.scatter(x_train, y_train, marker<span class="op">=</span><span class="st">'x'</span>, c<span class="op">=</span><span class="st">'r'</span>, label<span class="op">=</span><span class="st">'Actual Values'</span>)</span>
-<span id="cb16-8"><a href="#cb16-8" aria-label="8"></a></span>
-<span id="cb16-9"><a href="#cb16-9" aria-label="9"></a><span class="co"># 设置图表标题和坐标轴标签</span></span>
-<span id="cb16-10"><a href="#cb16-10" aria-label="10"></a>plt.title(<span class="st">"Housing Prices"</span>)</span>
-<span id="cb16-11"><a href="#cb16-11" aria-label="11"></a>plt.xlabel(<span class="st">"Size (1000 sqft)"</span>)</span>
-<span id="cb16-12"><a href="#cb16-12" aria-label="12"></a>plt.ylabel(<span class="st">"Price (1000 $)"</span>)</span>
-<span id="cb16-13"><a href="#cb16-13" aria-label="13"></a>plt.legend()</span>
-<span id="cb16-14"><a href="#cb16-14" aria-label="14"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div>
 <figure class="figure">
@@ -435,11 +357,6 @@ y_train: [300. 500.]</code></pre>
 </div>
 </div>
 <div id="b33d124d" class="cell" data-execution_count="25">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb17-1"><a href="#cb17-1" aria-label="1"></a>w <span class="op">=</span> <span class="dv">200</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-label="2"></a>b <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb17-3"><a href="#cb17-3" aria-label="3"></a>x_i <span class="op">=</span> <span class="fl">1.2</span></span>
-<span id="cb17-4"><a href="#cb17-4" aria-label="4"></a>cost_1200sqft <span class="op">=</span> w <span class="op">*</span> x_i <span class="op">+</span> b</span>
-<span id="cb17-5"><a href="#cb17-5" aria-label="5"></a><span class="bu">print</span>(<span class="ss">f"房屋面积为 1200 平方英尺的预测价格：</span><span class="sc">{</span>cost_1200sqft<span class="sc">}</span><span class="ss">"</span>)</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>房屋面积为 1200 平方英尺的预测价格：340.0</code></pre>
 </div>
