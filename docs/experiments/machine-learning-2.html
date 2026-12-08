@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="zh-CN" xml:lang="zh-CN"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>代价函数 – zlx Machine Learning Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-8cd2f91d7adeeab3718b1a3729f2edce.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "没有结果",
+    "search-matching-documents-text": "匹配的文档",
+    "search-copy-link-title": "复制搜索链接",
+    "search-hide-matches-text": "隐藏其它匹配结果",
+    "search-more-match-text": "更多匹配结果",
+    "search-more-matches-text": "更多匹配结果",
+    "search-clear-button-title": "清除",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "取消",
+    "search-submit-button-title": "提交",
+    "search-label": "搜索"
+  }
+}</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+<script src="https://cdn.jsdelivr.net/npm/@jupyter-widgets/html-manager@*/dist/embed-amd.js" crossorigin="anonymous"></script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">跳至主要内容</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="网站">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">zlx Machine Learning Lab</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="展开或折叠导航栏" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> <i class="bi bi-house" role="img">
+</i> 
+<span class="menu-text">首页</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html#journal"> <i class="bi bi-journal-text" role="img">
+</i> 
+<span class="menu-text">文章</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> <i class="bi bi-person" role="img">
+</i> 
+<span class="menu-text">关于我</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zlx0613"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="搜索"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">该页面内容</h2>
+   
+  <ul>
+  <li><a href="#问题描述" id="toc-问题描述" class="nav-link active" data-scroll-target="#问题描述">问题描述</a></li>
+  <li><a href="#代价函数" id="toc-代价函数" class="nav-link" data-scroll-target="#代价函数">代价函数</a>
+  <ul class="collapse">
+  <li><a href="#更多训练数据" id="toc-更多训练数据" class="nav-link" data-scroll-target="#更多训练数据">更多训练数据</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">代价函数</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
+<div id="abfd623d" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a><span class="op">%</span>matplotlib widget</span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="问题描述" class="level2">
+<h2 class="anchored" data-anchor-id="问题描述">问题描述</h2>
+<p>我们希望建立一个模型，根据房屋面积预测房价。沿用上一节实验中的两个样本：</p>
+<ul>
+<li>面积为 1000 平方英尺的房屋，售价为 30 万美元。</li>
+<li>面积为 2000 平方英尺的房屋，售价为 50 万美元。</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">房屋面积（千平方英尺）</th>
+<th style="text-align: right;">房价（千美元）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+<div id="30897eaf" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a>x_train <span class="op">=</span> np.array([<span class="fl">1.0</span>,<span class="fl">2.0</span>])</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a>y_train <span class="op">=</span> np.array([<span class="fl">300.0</span>,<span class="fl">500.0</span>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="代价函数" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数">代价函数</h2>
+<p>代价函数用来衡量模型的预测结果与真实结果之间的差距。 代价越小，说明模型的预测整体越接近真实值。</p>
+<p>对于只有一个特征的线性回归，预测公式是：</p>
+<p><span class="math display">\[
+f_{w,b}(x)=wx+b
+\]</span></p>
+<p>代价函数是：</p>
+<p><span class="math display">\[
+J(w,b)=\frac{1}{2m}\sum_{i=0}^{m-1}
+\left(f_{w,b}(x^{(i)})-y^{(i)}\right)^2
+\]</span></p>
+<p>其中：</p>
+<ul>
+<li><span class="math inline">\(m\)</span> 表示训练样本的数量。</li>
+<li><span class="math inline">\(f_{w,b}(x^{(i)})\)</span> 表示模型对第 <span class="math inline">\(i\)</span> 个样本的预测值。</li>
+<li><span class="math inline">\(y^{(i)}\)</span> 表示第 <span class="math inline">\(i\)</span> 个样本的真实值。</li>
+<li>两者相减后平方，再把所有样本的误差加起来，最后除以 <span class="math inline">\(2m\)</span>。</li>
+</ul>
+<div id="68d9747a" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="kw">def</span> compute_cost(x,y,w,b):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a>    <span class="co">"""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a><span class="co">    compute_cost用来计算线性回归模型的代价.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a><span class="co">    输入参数：</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co">    x:包含$m个训练样本的特征值的数组</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="co">    y:包含$m$个训练样本真实值的数组</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a><span class="co">    w:模型的权重参数</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a><span class="co">    b:模型的偏置参数</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="co">    返回值：</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a><span class="co">    total_cost:计算得到的代价值</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="co">    """</span></span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>    <span class="co">#number of training examples</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>    m <span class="op">=</span> x.shape[<span class="dv">0</span>]</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a></span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>    cost_sum<span class="op">=</span><span class="fl">0.0</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(m):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a>        f_wb <span class="op">=</span> w<span class="op">*</span>x[i]<span class="op">+</span>b</span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a>        cost <span class="op">=</span> (f_wb<span class="op">-</span>y[i])<span class="op">**</span><span class="dv">2</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a>        cost_sum <span class="op">+=</span> cost</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a>    total_cost <span class="op">=</span> (<span class="dv">1</span><span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>m)) <span class="op">*</span> cost_sum</span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a>    <span class="cf">return</span> total_cost</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>我们的目标是找到一个模型 <span class="math inline">\(f_{w,b}(x)=wx+b\)</span>。通过调整参数 <span class="math inline">\(w\)</span> 和 <span class="math inline">\(b\)</span>，让模型根据输入 <span class="math inline">\(x\)</span> 尽可能准确地预测房价。代价用于衡量模型在训练数据上的预测效果。</p>
+<p>如果选择合适的 <span class="math inline">\(w\)</span> 和 <span class="math inline">\(b\)</span>，使预测值 <span class="math inline">\(f_{w,b}(x^{(i)})\)</span> 与真实值 <span class="math inline">\(y^{(i)}\)</span> 相同，那么平方误差 <span class="math inline">\((f_{w,b}(x^{(i)})-y^{(i)})^2\)</span> 就会变成 <span class="math inline">\(0\)</span>，代价也会达到最小。在这个只有两个样本的例子中，我们可以找到这样的参数。</p>
+<p>上一节实验已经得到 <span class="math inline">\(b=100\)</span> 是一个最优值。因此，这里先固定 <span class="math inline">\(b=100\)</span>，再观察参数 <span class="math inline">\(w\)</span> 对代价的影响。</p>
+<section id="更多训练数据" class="level3">
+<h3 class="anchored" data-anchor-id="更多训练数据">更多训练数据</h3>
+<p>观察包含更多数据点的情况很有帮助。这组数据中的点并不都落在同一条直线上。</p>
+<p>这意味着：对于这组数据，无法找到一条直线让所有预测值都与真实值完全相同，因此代价无法达到 <span class="math inline">\(0\)</span>。我们要寻找的是让总体代价尽可能小的一组 <span class="math inline">\(w\)</span> 和 <span class="math inline">\(b\)</span>。</p>
+<div id="e76924da" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>x_train <span class="op">=</span> np.array([<span class="fl">1.0</span>,<span class="fl">1.7</span>,<span class="fl">2.0</span>,<span class="fl">2.5</span>,<span class="fl">3.0</span>,<span class="fl">3.2</span>])</span>
+<span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>y_train <span class="op">=</span> np.array([<span class="dv">250</span>,<span class="dv">300</span>,<span class="dv">480</span>,<span class="dv">430</span>,<span class="dv">630</span>,<span class="dv">730</span>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="29b54a5d" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># 选一组参数作为示例</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>w_selected <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>b_selected <span class="op">=</span> <span class="op">-</span><span class="dv">100</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="co"># 计算这组参数下的预测值</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>y_pred_selected <span class="op">=</span> w_selected <span class="op">*</span> x_train <span class="op">+</span> b_selected</span>
+<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a></span>
+<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co"># 生成不同的 w 和 b，用来计算代价</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>w_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">100</span>)</span>
+<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>b_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">250</span>, <span class="dv">350</span>, <span class="dv">100</span>)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>W, B <span class="op">=</span> np.meshgrid(w_values, b_values)</span>
+<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>J_values <span class="op">=</span> np.zeros_like(W)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a></span>
+<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a><span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">0</span>]):</span>
+<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>    <span class="cf">for</span> col <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">1</span>]):</span>
+<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a>        J_values[row, col] <span class="op">=</span> compute_cost(</span>
+<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a>            x_train, y_train, W[row, col], B[row, col]</span>
+<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a>        )</span>
+<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a><span class="co"># 找出这组网格中代价最小的位置</span></span>
+<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>min_index <span class="op">=</span> np.unravel_index(np.argmin(J_values), J_values.shape)</span>
+<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>w_min <span class="op">=</span> W[min_index]</span>
+<span id="cb5-23"><a href="#cb5-23" aria-label="23"></a>b_min <span class="op">=</span> B[min_index]</span>
+<span id="cb5-24"><a href="#cb5-24" aria-label="24"></a>j_min <span class="op">=</span> J_values[min_index]</span>
+<span id="cb5-25"><a href="#cb5-25" aria-label="25"></a></span>
+<span id="cb5-26"><a href="#cb5-26" aria-label="26"></a><span class="co"># 创建左上、右上和下方三个绘图区</span></span>
+<span id="cb5-27"><a href="#cb5-27" aria-label="27"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">11</span>))</span>
+<span id="cb5-28"><a href="#cb5-28" aria-label="28"></a>grid <span class="op">=</span> fig.add_gridspec(<span class="dv">2</span>, <span class="dv">2</span>, height_ratios<span class="op">=</span>[<span class="dv">1</span>, <span class="fl">1.2</span>])</span>
+<span id="cb5-29"><a href="#cb5-29" aria-label="29"></a></span>
+<span id="cb5-30"><a href="#cb5-30" aria-label="30"></a>ax1 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb5-31"><a href="#cb5-31" aria-label="31"></a>ax2 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb5-32"><a href="#cb5-32" aria-label="32"></a>ax3 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">1</span>, :], projection<span class="op">=</span><span class="st">"3d"</span>)</span>
+<span id="cb5-33"><a href="#cb5-33" aria-label="33"></a></span>
+<span id="cb5-34"><a href="#cb5-34" aria-label="34"></a><span class="co"># 左上：训练数据、预测直线和每个样本的误差</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-label="35"></a>x_line <span class="op">=</span> np.linspace(np.<span class="bu">min</span>(x_train), np.<span class="bu">max</span>(x_train), <span class="dv">100</span>)</span>
+<span id="cb5-36"><a href="#cb5-36" aria-label="36"></a>y_line <span class="op">=</span> w_selected <span class="op">*</span> x_line <span class="op">+</span> b_selected</span>
+<span id="cb5-37"><a href="#cb5-37" aria-label="37"></a></span>
+<span id="cb5-38"><a href="#cb5-38" aria-label="38"></a>ax1.scatter(x_train, y_train, color<span class="op">=</span><span class="st">"red"</span>, marker<span class="op">=</span><span class="st">"x"</span>, s<span class="op">=</span><span class="dv">80</span>, label<span class="op">=</span><span class="st">"真实房价"</span>)</span>
+<span id="cb5-39"><a href="#cb5-39" aria-label="39"></a>ax1.plot(x_line, y_line, color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"预测直线"</span>)</span>
+<span id="cb5-40"><a href="#cb5-40" aria-label="40"></a></span>
+<span id="cb5-41"><a href="#cb5-41" aria-label="41"></a><span class="cf">for</span> x, y, prediction <span class="kw">in</span> <span class="bu">zip</span>(x_train, y_train, y_pred_selected):</span>
+<span id="cb5-42"><a href="#cb5-42" aria-label="42"></a>    ax1.plot(</span>
+<span id="cb5-43"><a href="#cb5-43" aria-label="43"></a>        [x, x], [y, prediction],</span>
+<span id="cb5-44"><a href="#cb5-44" aria-label="44"></a>        color<span class="op">=</span><span class="st">"purple"</span>, linestyle<span class="op">=</span><span class="st">":"</span>, linewidth<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb5-45"><a href="#cb5-45" aria-label="45"></a>    )</span>
+<span id="cb5-46"><a href="#cb5-46" aria-label="46"></a>    error_contribution <span class="op">=</span> (prediction <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-label="47"></a>    ax1.annotate(</span>
+<span id="cb5-48"><a href="#cb5-48" aria-label="48"></a>        <span class="ss">f"</span><span class="sc">{</span>error_contribution<span class="sc">:.0f}</span><span class="ss">"</span>,</span>
+<span id="cb5-49"><a href="#cb5-49" aria-label="49"></a>        (x, (y <span class="op">+</span> prediction) <span class="op">/</span> <span class="dv">2</span>),</span>
+<span id="cb5-50"><a href="#cb5-50" aria-label="50"></a>        xytext<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">3</span>),</span>
+<span id="cb5-51"><a href="#cb5-51" aria-label="51"></a>        textcoords<span class="op">=</span><span class="st">"offset points"</span>,</span>
+<span id="cb5-52"><a href="#cb5-52" aria-label="52"></a>        color<span class="op">=</span><span class="st">"purple"</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-label="53"></a>    )</span>
+<span id="cb5-54"><a href="#cb5-54" aria-label="54"></a></span>
+<span id="cb5-55"><a href="#cb5-55" aria-label="55"></a>ax1.set_title(<span class="st">"房屋价格与预测直线"</span>)</span>
+<span id="cb5-56"><a href="#cb5-56" aria-label="56"></a>ax1.set_xlabel(<span class="st">"面积（千平方英尺）"</span>)</span>
+<span id="cb5-57"><a href="#cb5-57" aria-label="57"></a>ax1.set_ylabel(<span class="st">"房价（千美元）"</span>)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-label="58"></a>ax1.legend()</span>
+<span id="cb5-59"><a href="#cb5-59" aria-label="59"></a>ax1.grid(<span class="va">True</span>)</span>
+<span id="cb5-60"><a href="#cb5-60" aria-label="60"></a></span>
+<span id="cb5-61"><a href="#cb5-61" aria-label="61"></a><span class="co"># 右上：不同 w 和 b 对应的代价等高线</span></span>
+<span id="cb5-62"><a href="#cb5-62" aria-label="62"></a>contour_levels <span class="op">=</span> np.linspace(</span>
+<span id="cb5-63"><a href="#cb5-63" aria-label="63"></a>    np.<span class="bu">min</span>(J_values),</span>
+<span id="cb5-64"><a href="#cb5-64" aria-label="64"></a>    np.<span class="bu">min</span>(J_values) <span class="op">+</span> <span class="dv">100000</span>,</span>
+<span id="cb5-65"><a href="#cb5-65" aria-label="65"></a>    <span class="dv">20</span></span>
+<span id="cb5-66"><a href="#cb5-66" aria-label="66"></a>)</span>
+<span id="cb5-67"><a href="#cb5-67" aria-label="67"></a></span>
+<span id="cb5-68"><a href="#cb5-68" aria-label="68"></a>contours <span class="op">=</span> ax2.contour(</span>
+<span id="cb5-69"><a href="#cb5-69" aria-label="69"></a>    W, B, J_values,</span>
+<span id="cb5-70"><a href="#cb5-70" aria-label="70"></a>    levels<span class="op">=</span>contour_levels,</span>
+<span id="cb5-71"><a href="#cb5-71" aria-label="71"></a>    cmap<span class="op">=</span><span class="st">"plasma"</span></span>
+<span id="cb5-72"><a href="#cb5-72" aria-label="72"></a>)</span>
+<span id="cb5-73"><a href="#cb5-73" aria-label="73"></a>ax2.clabel(contours, inline<span class="op">=</span><span class="va">True</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb5-74"><a href="#cb5-74" aria-label="74"></a>ax2.scatter(w_selected, b_selected, color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">60</span>, label<span class="op">=</span><span class="st">"示例参数"</span>)</span>
+<span id="cb5-75"><a href="#cb5-75" aria-label="75"></a>ax2.scatter(w_min, b_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">130</span>, label<span class="op">=</span><span class="st">"网格中的最低点"</span>)</span>
+<span id="cb5-76"><a href="#cb5-76" aria-label="76"></a>ax2.set_title(<span class="st">"代价等高线"</span>)</span>
+<span id="cb5-77"><a href="#cb5-77" aria-label="77"></a>ax2.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb5-78"><a href="#cb5-78" aria-label="78"></a>ax2.set_ylabel(<span class="st">"b"</span>)</span>
+<span id="cb5-79"><a href="#cb5-79" aria-label="79"></a>ax2.legend()</span>
+<span id="cb5-80"><a href="#cb5-80" aria-label="80"></a>ax2.grid(<span class="va">True</span>)</span>
+<span id="cb5-81"><a href="#cb5-81" aria-label="81"></a></span>
+<span id="cb5-82"><a href="#cb5-82" aria-label="82"></a><span class="co"># 下方：代价三维曲面</span></span>
+<span id="cb5-83"><a href="#cb5-83" aria-label="83"></a>ax3.plot_surface(W, B, J_values, cmap<span class="op">=</span><span class="st">"viridis"</span>, edgecolor<span class="op">=</span><span class="st">"none"</span>)</span>
+<span id="cb5-84"><a href="#cb5-84" aria-label="84"></a>ax3.scatter(w_selected, b_selected, compute_cost(</span>
+<span id="cb5-85"><a href="#cb5-85" aria-label="85"></a>    x_train, y_train, w_selected, b_selected</span>
+<span id="cb5-86"><a href="#cb5-86" aria-label="86"></a>), color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb5-87"><a href="#cb5-87" aria-label="87"></a>ax3.scatter(w_min, b_min, j_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb5-88"><a href="#cb5-88" aria-label="88"></a>ax3.set_title(<span class="st">"代价随 w 和 b 的变化"</span>)</span>
+<span id="cb5-89"><a href="#cb5-89" aria-label="89"></a>ax3.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb5-90"><a href="#cb5-90" aria-label="90"></a>ax3.set_ylabel(<span class="st">"b"</span>)</span>
+<span id="cb5-91"><a href="#cb5-91" aria-label="91"></a>ax3.set_zlabel(<span class="st">"代价"</span>)</span>
+<span id="cb5-92"><a href="#cb5-92" aria-label="92"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-label="93"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 25151 (\N{CJK UNIFIED IDEOGRAPH-623F}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 65288 (\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 21315 (\N{CJK UNIFIED IDEOGRAPH-5343}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 32654 (\N{CJK UNIFIED IDEOGRAPH-7F8E}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 20803 (\N{CJK UNIFIED IDEOGRAPH-5143}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 65289 (\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 23627 (\N{CJK UNIFIED IDEOGRAPH-5C4B}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 26684 (\N{CJK UNIFIED IDEOGRAPH-683C}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 19982 (\N{CJK UNIFIED IDEOGRAPH-4E0E}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 39044 (\N{CJK UNIFIED IDEOGRAPH-9884}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 27979 (\N{CJK UNIFIED IDEOGRAPH-6D4B}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 30452 (\N{CJK UNIFIED IDEOGRAPH-76F4}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 32447 (\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 38754 (\N{CJK UNIFIED IDEOGRAPH-9762}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 31215 (\N{CJK UNIFIED IDEOGRAPH-79EF}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 24179 (\N{CJK UNIFIED IDEOGRAPH-5E73}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 26041 (\N{CJK UNIFIED IDEOGRAPH-65B9}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 33521 (\N{CJK UNIFIED IDEOGRAPH-82F1}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 23610 (\N{CJK UNIFIED IDEOGRAPH-5C3A}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 30495 (\N{CJK UNIFIED IDEOGRAPH-771F}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 23454 (\N{CJK UNIFIED IDEOGRAPH-5B9E}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 31561 (\N{CJK UNIFIED IDEOGRAPH-7B49}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 39640 (\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 31034 (\N{CJK UNIFIED IDEOGRAPH-793A}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 20363 (\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 21442 (\N{CJK UNIFIED IDEOGRAPH-53C2}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 25968 (\N{CJK UNIFIED IDEOGRAPH-6570}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 32593 (\N{CJK UNIFIED IDEOGRAPH-7F51}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 20013 (\N{CJK UNIFIED IDEOGRAPH-4E2D}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 26368 (\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 20302 (\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')
+c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 28857 (\N{CJK UNIFIED IDEOGRAPH-70B9}) missing from font(s) DejaVu Sans.
+  self.figure.savefig(buf, format='png', dpi='figure')</code></pre>
+</div>
+<div class="cell-output cell-output-display">
+<script type="application/vnd.jupyter.widget-view+json">
+{"model_id":"d561af440762486e9d0f7441e1640836","version_major":2,"version_minor":0,"quarto_mimetype":"application/vnd.jupyter.widget-view+json"}
+</script>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "已复制");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "已复制");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/zlx0613\.github\.io");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"可滚动的代码","output":"可滚动的输出"};
+  </script>
+</div> <!-- /content -->
+<script src="../home.js"></script>
+
+
+
+
+</body></html>
