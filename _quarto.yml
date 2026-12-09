@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs
+  render:
+    - "**/*.qmd"
+    - "experiments/*.ipynb"
+    - "!experiments/machine-learning-3.ipynb"
   resources:
     - home.js
     - .nojekyll

@@ -1,0 +1,366 @@
+[
+  {
+    "objectID": "experiments/machine-learning-2.html",
+    "href": "experiments/machine-learning-2.html",
+    "title": "代价函数",
+    "section": "",
+    "text": "这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库\nimport numpy as np\n%matplotlib inline\nimport matplotlib.pyplot as plt"
+  },
+  {
+    "objectID": "experiments/machine-learning-2.html#问题描述",
+    "href": "experiments/machine-learning-2.html#问题描述",
+    "title": "代价函数",
+    "section": "问题描述",
+    "text": "问题描述\n我们希望建立一个模型，根据房屋面积预测房价。沿用上一节实验中的两个样本：\n\n面积为 1000 平方英尺的房屋，售价为 30 万美元。\n面积为 2000 平方英尺的房屋，售价为 50 万美元。\n\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1\n300\n\n\n2\n500\n\n\n\n\nx_train = np.array([1.0,2.0])\ny_train = np.array([300.0,500.0])"
+  },
+  {
+    "objectID": "experiments/machine-learning-2.html#代价函数",
+    "href": "experiments/machine-learning-2.html#代价函数",
+    "title": "代价函数",
+    "section": "代价函数",
+    "text": "代价函数\n代价函数用来衡量模型的预测结果与真实结果之间的差距。 代价越小，说明模型的预测整体越接近真实值。\n对于只有一个特征的线性回归，预测公式是：\n\\[\nf_{w,b}(x)=wx+b\n\\]\n代价函数是：\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=0}^{m-1}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n其中：\n\n\\(m\\) 表示训练样本的数量。\n\\(f_{w,b}(x^{(i)})\\) 表示模型对第 \\(i\\) 个样本的预测值。\n\\(y^{(i)}\\) 表示第 \\(i\\) 个样本的真实值。\n两者相减后平方，再把所有样本的误差加起来，最后除以 \\(2m\\)。\n\n\ndef compute_cost(x,y,w,b):\n    \"\"\"\n    compute_cost用来计算线性回归模型的代价.\n    输入参数：\n    x:包含$m个训练样本的特征值的数组\n    y:包含$m$个训练样本真实值的数组\n    w:模型的权重参数\n    b:模型的偏置参数\n    返回值：\n    total_cost:计算得到的代价值\n    \"\"\"\n    #number of training examples\n    m = x.shape[0]\n\n    cost_sum=0.0\n    for i in range(m):\n        f_wb = w*x[i]+b\n        cost = (f_wb-y[i])**2\n        cost_sum += cost\n    total_cost = (1/(2*m)) * cost_sum\n    return total_cost\n\n我们的目标是找到一个模型 \\(f_{w,b}(x)=wx+b\\)。通过调整参数 \\(w\\) 和 \\(b\\)，让模型根据输入 \\(x\\) 尽可能准确地预测房价。代价用于衡量模型在训练数据上的预测效果。\n如果选择合适的 \\(w\\) 和 \\(b\\)，使预测值 \\(f_{w,b}(x^{(i)})\\) 与真实值 \\(y^{(i)}\\) 相同，那么平方误差 \\((f_{w,b}(x^{(i)})-y^{(i)})^2\\) 就会变成 \\(0\\)，代价也会达到最小。在这个只有两个样本的例子中，我们可以找到这样的参数。\n上一节实验已经得到 \\(b=100\\) 是一个最优值。因此，这里先固定 \\(b=100\\)，再观察参数 \\(w\\) 对代价的影响。\n\n更多训练数据\n观察包含更多数据点的情况很有帮助。这组数据中的点并不都落在同一条直线上。\n这意味着：对于这组数据，无法找到一条直线让所有预测值都与真实值完全相同，因此代价无法达到 \\(0\\)。我们要寻找的是让总体代价尽可能小的一组 \\(w\\) 和 \\(b\\)。\n\nx_train = np.array([1.0,1.7,2.0,2.5,3.0,3.2])\ny_train = np.array([250,300,480,430,630,730])\n\n\n%matplotlib inline\n\n\n# 选一组参数作为示例\nw_selected = 200\nb_selected = -100\n\n# 计算这组参数下的预测值\ny_pred_selected = w_selected * x_train + b_selected\n\n# 生成不同的 w 和 b，用来计算代价\nw_values = np.linspace(-100, 500, 100)\nb_values = np.linspace(-250, 350, 100)\nW, B = np.meshgrid(w_values, b_values)\nJ_values = np.zeros_like(W)\n\nfor row in range(W.shape[0]):\n    for col in range(W.shape[1]):\n        J_values[row, col] = compute_cost(\n            x_train, y_train, W[row, col], B[row, col]\n        )\n\n# 找出这组网格中代价最小的位置\nmin_index = np.unravel_index(np.argmin(J_values), J_values.shape)\nw_min = W[min_index]\nb_min = B[min_index]\nj_min = J_values[min_index]\n\n# 创建左上、右上和下方三个绘图区\nfig = plt.figure(figsize=(14, 11))\ngrid = fig.add_gridspec(2, 2, height_ratios=[1, 1.2])\n\nax1 = fig.add_subplot(grid[0, 0])\nax2 = fig.add_subplot(grid[0, 1])\nax3 = fig.add_subplot(grid[1, :], projection=\"3d\")\n\n# 左上：训练数据、预测直线和每个样本的误差\nx_line = np.linspace(np.min(x_train), np.max(x_train), 100)\ny_line = w_selected * x_line + b_selected\n\nax1.scatter(x_train, y_train, color=\"red\", marker=\"x\", s=80, label=\"真实房价\")\nax1.plot(x_line, y_line, color=\"blue\", linewidth=3, label=\"预测直线\")\n\nfor x, y, prediction in zip(x_train, y_train, y_pred_selected):\n    ax1.plot(\n        [x, x], [y, prediction],\n        color=\"purple\", linestyle=\":\", linewidth=2\n    )\n    error_contribution = (prediction - y) ** 2 / 2\n    ax1.annotate(\n        f\"{error_contribution:.0f}\",\n        (x, (y + prediction) / 2),\n        xytext=(5, 3),\n        textcoords=\"offset points\",\n        color=\"purple\"\n    )\n\nax1.set_title(\"房屋价格与预测直线\")\nax1.set_xlabel(\"面积（千平方英尺）\")\nax1.set_ylabel(\"房价（千美元）\")\nax1.legend()\nax1.grid(True)\n\n# 右上：不同 w 和 b 对应的代价等高线\ncontour_levels = np.linspace(\n    np.min(J_values),\n    np.min(J_values) + 100000,\n    20\n)\n\ncontours = ax2.contour(\n    W, B, J_values,\n    levels=contour_levels,\n    cmap=\"plasma\"\n)\nax2.clabel(contours, inline=True, fontsize=8)\nax2.scatter(w_selected, b_selected, color=\"blue\", s=60, label=\"示例参数\")\nax2.scatter(w_min, b_min, color=\"green\", marker=\"*\", s=130, label=\"网格中的最低点\")\nax2.set_title(\"代价等高线\")\nax2.set_xlabel(\"w\")\nax2.set_ylabel(\"b\")\nax2.legend()\nax2.grid(True)\n\n# 下方：代价三维曲面\nax3.plot_surface(W, B, J_values, cmap=\"viridis\", edgecolor=\"none\")\nax3.scatter(w_selected, b_selected, compute_cost(\n    x_train, y_train, w_selected, b_selected\n), color=\"blue\", s=50)\nax3.scatter(w_min, b_min, j_min, color=\"green\", marker=\"*\", s=100)\nax3.set_title(\"代价随 w 和 b 的变化\")\nax3.set_xlabel(\"w\")\nax3.set_ylabel(\"b\")\nax3.set_zlabel(\"代价\")\n\nplt.show()\n\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 25151 (\\N{CJK UNIFIED IDEOGRAPH-623F}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20215 (\\N{CJK UNIFIED IDEOGRAPH-4EF7}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 65288 (\\N{FULLWIDTH LEFT PARENTHESIS}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 21315 (\\N{CJK UNIFIED IDEOGRAPH-5343}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 32654 (\\N{CJK UNIFIED IDEOGRAPH-7F8E}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20803 (\\N{CJK UNIFIED IDEOGRAPH-5143}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 65289 (\\N{FULLWIDTH RIGHT PARENTHESIS}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 23627 (\\N{CJK UNIFIED IDEOGRAPH-5C4B}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 26684 (\\N{CJK UNIFIED IDEOGRAPH-683C}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 19982 (\\N{CJK UNIFIED IDEOGRAPH-4E0E}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 39044 (\\N{CJK UNIFIED IDEOGRAPH-9884}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 27979 (\\N{CJK UNIFIED IDEOGRAPH-6D4B}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 30452 (\\N{CJK UNIFIED IDEOGRAPH-76F4}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 32447 (\\N{CJK UNIFIED IDEOGRAPH-7EBF}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 38754 (\\N{CJK UNIFIED IDEOGRAPH-9762}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 31215 (\\N{CJK UNIFIED IDEOGRAPH-79EF}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 24179 (\\N{CJK UNIFIED IDEOGRAPH-5E73}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 26041 (\\N{CJK UNIFIED IDEOGRAPH-65B9}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 33521 (\\N{CJK UNIFIED IDEOGRAPH-82F1}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 23610 (\\N{CJK UNIFIED IDEOGRAPH-5C3A}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 30495 (\\N{CJK UNIFIED IDEOGRAPH-771F}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 23454 (\\N{CJK UNIFIED IDEOGRAPH-5B9E}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20195 (\\N{CJK UNIFIED IDEOGRAPH-4EE3}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 31561 (\\N{CJK UNIFIED IDEOGRAPH-7B49}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 39640 (\\N{CJK UNIFIED IDEOGRAPH-9AD8}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 31034 (\\N{CJK UNIFIED IDEOGRAPH-793A}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20363 (\\N{CJK UNIFIED IDEOGRAPH-4F8B}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 21442 (\\N{CJK UNIFIED IDEOGRAPH-53C2}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 25968 (\\N{CJK UNIFIED IDEOGRAPH-6570}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 32593 (\\N{CJK UNIFIED IDEOGRAPH-7F51}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20013 (\\N{CJK UNIFIED IDEOGRAPH-4E2D}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 30340 (\\N{CJK UNIFIED IDEOGRAPH-7684}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 26368 (\\N{CJK UNIFIED IDEOGRAPH-6700}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 20302 (\\N{CJK UNIFIED IDEOGRAPH-4F4E}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 28857 (\\N{CJK UNIFIED IDEOGRAPH-70B9}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 38543 (\\N{CJK UNIFIED IDEOGRAPH-968F}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 21644 (\\N{CJK UNIFIED IDEOGRAPH-548C}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 21464 (\\N{CJK UNIFIED IDEOGRAPH-53D8}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)\nc:\\Users\\zhanglx\\anaconda3\\Lib\\site-packages\\IPython\\core\\pylabtools.py:170: UserWarning: Glyph 21270 (\\N{CJK UNIFIED IDEOGRAPH-5316}) missing from font(s) DejaVu Sans.\n  fig.canvas.print_figure(bytes_io, **kw)"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html",
+    "href": "posts/my-first-post/index.html",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "",
+    "text": "我想开始写自己的博客，记录学习过程、实验和遇到的问题。以后学习机器学习时，也可以把真正理解过的知识和亲手完成的代码整理下来。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#为什么想写博客",
+    "href": "posts/my-first-post/index.html#为什么想写博客",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "",
+    "text": "我想开始写自己的博客，记录学习过程、实验和遇到的问题。以后学习机器学习时，也可以把真正理解过的知识和亲手完成的代码整理下来。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#我今天做了什么",
+    "href": "posts/my-first-post/index.html#我今天做了什么",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "我今天做了什么",
+    "text": "我今天做了什么\n今天，我用 GitHub 创建了一个属于自己的公开仓库，并在电脑上安装、运行了 Quarto。随后，我用 Quarto 创建博客项目，在 VS Code 中打开文件，第一次看到了博客的本地预览。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#我认识的几个工具",
+    "href": "posts/my-first-post/index.html#我认识的几个工具",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "我认识的几个工具",
+    "text": "我认识的几个工具\n\nGitHub：保存博客文件和代码。\nQuarto：把文章整理并生成网页。\nVS Code：编写和修改文章、代码。\n本地预览：先在自己的电脑上检查网页效果。\n\n它们各自负责不同的事情。写好文章并保存后，我可以先本地预览；确认无误后，再学习如何把修改同步到 GitHub，让网站对外发布。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#这次遇到的小问题",
+    "href": "posts/my-first-post/index.html#这次遇到的小问题",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "这次遇到的小问题",
+    "text": "这次遇到的小问题\n一开始，我在 PowerShell 当前所在的目录里创建了博客项目，差点把文件放到错误的位置。后来我进入 D:\\GitHub\\zlx0613.github.io 仓库目录，再运行创建命令，项目文件才出现在正确的地方。\n我也发现，Quarto 的创建命令不一定能直接创建单篇博客文章。于是我在 VS Code 的 posts 文件夹里新建文章文件夹，再创建 index.qmd 作为文章源文件。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#我现在理解的写作流程",
+    "href": "posts/my-first-post/index.html#我现在理解的写作流程",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "我现在理解的写作流程",
+    "text": "我现在理解的写作流程\n在 VS Code 编写 index.qmd\n          ↓\n保存文章\n          ↓\n用 Quarto 本地预览\n          ↓\n检查标题、文字和排版\n          ↓\n之后再同步到 GitHub 发布"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#我的第一个-python-程序",
+    "href": "posts/my-first-post/index.html#我的第一个-python-程序",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "我的第一个 Python 程序",
+    "text": "我的第一个 Python 程序\n下面是我的示例代码：\n\n\nhello.py\n\ndef greet(name):\n    return f\"你好，{name}！\"\n\nprint(greet(\"世界\"))\n\n这里的 print() 用来输出文字。"
+  },
+  {
+    "objectID": "posts/my-first-post/index.html#终端命令",
+    "href": "posts/my-first-post/index.html#终端命令",
+    "title": "我的第一篇博客：从零搭建个人博客",
+    "section": "终端命令",
+    "text": "终端命令\npython hello.py"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html",
+    "href": "posts/machine-learning-2/index.html",
+    "title": "机器学习笔记02",
+    "section": "",
+    "text": "[x]代价函数\n[x]代价函数的直观理解\n[x]代价函数的可视化"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#学习进度",
+    "href": "posts/machine-learning-2/index.html#学习进度",
+    "title": "机器学习笔记02",
+    "section": "",
+    "text": "[x]代价函数\n[x]代价函数的直观理解\n[x]代价函数的可视化"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#代价函数",
+    "href": "posts/machine-learning-2/index.html#代价函数",
+    "title": "机器学习笔记02",
+    "section": "1.代价函数",
+    "text": "1.代价函数\n代价函数告诉我们模型表现的怎么样，以便我们让他表现的更好。 线性回归会根据输入预测结果。代价函数用来衡量：模型的预测结果和真实结果相差多远 对于一个样本，模型的预测值是：\n\\[\nf_{w,b}(x)=wx+b\n\\] 其中，\\(x\\)是输入特征，\\(w\\) \\(b\\)是模型参数 对于包含 \\(m\\) 个样本的训练集，线性回归的代价函数是：\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=1}^{m}\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n其中：\n\n\\(x^{(i)}\\)：第 \\(i\\) 个样本的输入\n\\(y^{(i)}\\)：第 \\(i\\) 个样本的真实结果\n\\(f_{w,b}(x^{(i)})\\)：模型对第 \\(i\\) 个样本的预测\n\\(m\\)：训练样本的数量\n\n代价函数会把每个样本的预测误差平方后求平均，再除以2。平方可以避免正误差和负误差相互抵消，也会让较大的误差受到更明显的惩罚。"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#代价函数的直观理解",
+    "href": "posts/machine-learning-2/index.html#代价函数的直观理解",
+    "title": "机器学习笔记02",
+    "section": "2.代价函数的直观理解",
+    "text": "2.代价函数的直观理解\n可以把代价函数想成模型的“总失误分数”：\n\n预测值越接近真实值，代价越小。\n预测值和真实值相差越大，代价越大。\n训练模型时，我们希望找到合适的 \\(w\\) 和 \\(b\\)，让代价函数尽可能小。\n\n例如，用房屋面积预测价格。假设面积 \\(x\\) 的单位是“千平方英尺”，房价 \\(y\\) 的单位是“千美元”，训练数据是：\n\n\n\n面积 \\(x\\)\n真实价格 \\(y\\)\n\n\n\n\n1\n300\n\n\n2\n500\n\n\n\n如果模型是：\n\\[\nf_{w,b}(x)=200x+100\n\\]\n那么：\n\n面积为 1 时，预测价格为 300。\n面积为 2 时，预测价格为 500。\n\n这两个预测都与真实值相同，因此这个例子里的代价为 0。\n这里的代价不是“某一套房预测错了多少”，而是模型在整组训练数据上的总体误差。代价越小，说明模型对这组训练数据拟合得越好。"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#代价函数的可视化",
+    "href": "posts/machine-learning-2/index.html#代价函数的可视化",
+    "title": "机器学习笔记02",
+    "section": "3. 代价函数的可视化",
+    "text": "3. 代价函数的可视化\n可以从两个角度看代价函数：\n\n看预测线与真实数据点\n把真实房屋数据画成点，再画出模型的预测直线。每个数据点到预测线的竖直距离，代表该样本的预测误差。\n这些误差经过平方并汇总，就形成了代价函数。点离预测线越远，代价通常越大。\n\n\n看参数与代价之间的关系\n先固定 \\(b=100\\)，只改变参数 \\(w\\)，再观察代价 \\(J(w,100)\\) 怎么变化。画出来会是一条开口向上的曲线：\n\n横轴是参数 \\(w\\)。\n纵轴是代价 \\(J\\)。\n曲线最低点表示在当前固定 \\(b\\) 的条件下，代价最小的 \\(w\\)。\n\n如果同时改变 \\(w\\) 和 \\(b\\)，代价函数可以想象成一个碗形曲面。训练过程就是寻找这个曲面的低点。\n\n这张曲线只是固定 \\(b\\)、改变 \\(w\\) 时的结果。完整模型的代价还会同时受到 \\(w\\) 和 \\(b\\) 的影响。"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#完整实验代码",
+    "href": "posts/machine-learning-2/index.html#完整实验代码",
+    "title": "机器学习笔记02",
+    "section": "完整实验代码",
+    "text": "完整实验代码\n代码和运行结果放在下面的 Notebook 中。"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#代价函数-1",
+    "href": "posts/machine-learning-2/index.html#代价函数-1",
+    "title": "机器学习笔记02",
+    "section": "代价函数",
+    "text": "代价函数\n这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#问题描述",
+    "href": "posts/machine-learning-2/index.html#问题描述",
+    "title": "机器学习笔记02",
+    "section": "问题描述",
+    "text": "问题描述\n我们希望建立一个模型，根据房屋面积预测房价。沿用上一节实验中的两个样本：\n\n面积为 1000 平方英尺的房屋，售价为 30 万美元。\n面积为 2000 平方英尺的房屋，售价为 50 万美元。\n\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1\n300\n\n\n2\n500"
+  },
+  {
+    "objectID": "posts/machine-learning-2/index.html#代价函数-2",
+    "href": "posts/machine-learning-2/index.html#代价函数-2",
+    "title": "机器学习笔记02",
+    "section": "代价函数",
+    "text": "代价函数\n代价函数用来衡量模型的预测结果与真实结果之间的差距。 代价越小，说明模型的预测整体越接近真实值。\n对于只有一个特征的线性回归，预测公式是：\n\\[\nf_{w,b}(x)=wx+b\n\\]\n代价函数是：\n\\[\nJ(w,b)=\\frac{1}{2m}\\sum_{i=0}^{m-1}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n其中：\n\n\\(m\\) 表示训练样本的数量。\n\\(f_{w,b}(x^{(i)})\\) 表示模型对第 \\(i\\) 个样本的预测值。\n\\(y^{(i)}\\) 表示第 \\(i\\) 个样本的真实值。\n两者相减后平方，再把所有样本的误差加起来，最后除以 \\(2m\\)。\n\n我们的目标是找到一个模型 \\(f_{w,b}(x)=wx+b\\)。通过调整参数 \\(w\\) 和 \\(b\\)，让模型根据输入 \\(x\\) 尽可能准确地预测房价。代价用于衡量模型在训练数据上的预测效果。\n如果选择合适的 \\(w\\) 和 \\(b\\)，使预测值 \\(f_{w,b}(x^{(i)})\\) 与真实值 \\(y^{(i)}\\) 相同，那么平方误差 \\((f_{w,b}(x^{(i)})-y^{(i)})^2\\) 就会变成 \\(0\\)，代价也会达到最小。在这个只有两个样本的例子中，我们可以找到这样的参数。\n上一节实验已经得到 \\(b=100\\) 是一个最优值。因此，这里先固定 \\(b=100\\)，再观察参数 \\(w\\) 对代价的影响。\n\n更多训练数据\n观察包含更多数据点的情况很有帮助。这组数据中的点并不都落在同一条直线上。\n这意味着：对于这组数据，无法找到一条直线让所有预测值都与真实值完全相同，因此代价无法达到 \\(0\\)。我们要寻找的是让总体代价尽可能小的一组 \\(w\\) 和 \\(b\\)。"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "zlx Machine Learning Lab",
+    "section": "",
+    "text": "LEARN · CREATE · REMEMBER\n    zlx Machine Learning Lab\n    把好奇写成笔记，把想法变成代码。\n    \n      开始阅读 ↓\n       GitHub\n    \n  \n\n\n\n\n  \n  \n  zlx0613\n  你好，欢迎来到我的学习小站。\n  在这里记录学习、代码与日常，慢慢积累自己的答案。\n   GitHub\n  \n    —文章\n    —分类\n  \n\n\n  小站导航\n   阅读文章 →\n   关于我 →\n   RSS 订阅 →\n\n\n\nMY JOURNAL最近的记录\n分类载入中…\n这个分类暂时没有文章。\n\n\n\n\n\n机器学习笔记03\n\n\n\n机器学习，课程笔记\n\n\n\n\n梯度下降\n\n\n\n\n\n\n2026-12-09\n\n\n\n\n\n\n\n机器学习笔记02\n\n\n\n机器学习，课程笔记\n\n\n\n\n监督学习,无监督学习，线性回归模型及代码\n\n\n\n\n\n\n2026-12-08\n\n\n\n\n\n\n\n机器学习笔记01\n\n\n\n机器学习，课程笔记\n\n\n\n\n监督学习,无监督学习，线性回归模型及代码\n\n\n\n\n\n\n2026-11-26\n\n\n\n\n\n\n\n我的第一篇博客：从零搭建个人博客\n\n\n\n博客\n\n学习记录\n\n\n\n\n\n\n\n\n\n\n\n2026-11-25\n\n\n\n\n\n无匹配项\n\n\n\n\n  站点统计\n  \n     文章—\n     分类—\n     写作第— 天\n     最近发布—\n  \n\n\n  此刻\n  --:--:--\n  \n  北京时间 · UTC+8\n\n\n  \n    ‹\n    \n    ›\n  \n  一二三四五六日\n  \n   有文章的日期回到本月\n\n\n\nzlx0613 · 记录学习，保持好奇 Built with Quarto"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this blog"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html",
+    "href": "posts/machine-learning-1/index.html",
+    "title": "机器学习笔记01",
+    "section": "",
+    "text": "[x]监督学习\n[x]无监督学习\n[x]线性回归模型"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#学习进度",
+    "href": "posts/machine-learning-1/index.html#学习进度",
+    "title": "机器学习笔记01",
+    "section": "",
+    "text": "[x]监督学习\n[x]无监督学习\n[x]线性回归模型"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#监督学习",
+    "href": "posts/machine-learning-1/index.html#监督学习",
+    "title": "机器学习笔记01",
+    "section": "1. 监督学习",
+    "text": "1. 监督学习\n监督学习的两大类型：回归（regression）和分类（classification）\n\n回归类型的应用\n从无数可能的数字中输出预测数字，例如预测房价\n\n\n分类类型的应用\n从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#无监督学习",
+    "href": "posts/machine-learning-1/index.html#无监督学习",
+    "title": "机器学习笔记01",
+    "section": "2. 无监督学习",
+    "text": "2. 无监督学习\n机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构\n\n聚类算法\n接受没有标签的数据，并尝试自动将其分组到簇中\n\n\n异常检测\n\n\n降维技术\n将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#线性回归模型",
+    "href": "posts/machine-learning-1/index.html#线性回归模型",
+    "title": "机器学习笔记01",
+    "section": "3. 线性回归模型",
+    "text": "3. 线性回归模型\n相对简单容易处理,作为基础过度到复杂的非线性模型"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#完整实验过程",
+    "href": "posts/machine-learning-1/index.html#完整实验过程",
+    "title": "机器学习笔记01",
+    "section": "完整实验过程",
+    "text": "完整实验过程\n下面是我在 Notebook 中完成的实验，包含笔记、代码和运行结果。"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#线性回归模型-1",
+    "href": "posts/machine-learning-1/index.html#线性回归模型-1",
+    "title": "机器学习笔记01",
+    "section": "线性回归模型",
+    "text": "线性回归模型\n这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#问题描述",
+    "href": "posts/machine-learning-1/index.html#问题描述",
+    "title": "机器学习笔记01",
+    "section": "问题描述",
+    "text": "问题描述\n我们用两套房屋的数据来练习线性回归：\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1.0\n300\n\n\n2.0\n500\n\n\n\n接下来让模型根据房屋面积预测房价。\n\n\nx_train: [1. 2.]\ny_train: [300. 500.]"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#训练样本的数量",
+    "href": "posts/machine-learning-1/index.html#训练样本的数量",
+    "title": "机器学习笔记01",
+    "section": "训练样本的数量",
+    "text": "训练样本的数量\n训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 m 表示样本数量。\n\n\nx_train: 2\n训练样本的数量是: 2\n\n\n用len()再数一次样本，和x_train.shape[0]做的是同一件事\n\n\n训练样本的数量是：2"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#查看一个训练样本",
+    "href": "posts/machine-learning-1/index.html#查看一个训练样本",
+    "title": "机器学习笔记01",
+    "section": "查看一个训练样本",
+    "text": "查看一个训练样本\nPython 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。\n\n\n(x^i, y^i) = (1.0, 300.0)"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#绘制训练数据",
+    "href": "posts/machine-learning-1/index.html#绘制训练数据",
+    "title": "机器学习笔记01",
+    "section": "绘制训练数据",
+    "text": "绘制训练数据\n横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本"
+  },
+  {
+    "objectID": "posts/machine-learning-1/index.html#设置模型参数",
+    "href": "posts/machine-learning-1/index.html#设置模型参数",
+    "title": "机器学习笔记01",
+    "section": "设置模型参数",
+    "text": "设置模型参数\n线性模型的公式是 \\(f_{w,b}(x)=wx+b\\)。\n先给参数 \\(w\\) 和 \\(b\\) 设定初始值，用模型计算预测结果。\n\n\nw = 100, b = 100\n\n\n手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：\n\n\n第 1 套房的预测价格：200.0\n第 2 套房的预测价格：300.0\n\n\n写成可重复使用的函数\n\n\n\n\n\n\n\n\n\n\n\n房屋面积为 1200 平方英尺的预测价格：340.0"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html",
+    "href": "posts/machine-learning-3/index.html",
+    "title": "机器学习笔记03",
+    "section": "",
+    "text": "[x]梯度下降"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#学习进度",
+    "href": "posts/machine-learning-3/index.html#学习进度",
+    "title": "机器学习笔记03",
+    "section": "",
+    "text": "[x]梯度下降"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降解决什么问题",
+    "href": "posts/machine-learning-3/index.html#梯度下降解决什么问题",
+    "title": "机器学习笔记03",
+    "section": "1. 梯度下降解决什么问题",
+    "text": "1. 梯度下降解决什么问题\n在线性回归中，代价函数 \\(J(w,b)\\) 用来衡量模型预测得有多准确。我们希望找到合适的参数 \\(w\\) 和 \\(b\\)，让代价函数尽可能小。\n梯度下降是一种逐步调整参数、寻找较小代价的方法。它不是一种新的模型，而是一种帮助模型找到合适参数的优化算法。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降的直观理解",
+    "href": "posts/machine-learning-3/index.html#梯度下降的直观理解",
+    "title": "机器学习笔记03",
+    "section": "2. 梯度下降的直观理解",
+    "text": "2. 梯度下降的直观理解\n可以把代价函数想象成一座山：\n\n山上的每个位置代表一组参数 \\(w\\) 和 \\(b\\)。\n这个位置的高度代表这组参数对应的代价 \\(J(w,b)\\)。\n我们希望沿着下坡的方向，一步一步走到低处。\n\n梯度表示代价增加最快的方向。因此，梯度下降每次沿着梯度的反方向更新参数，让代价降低。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#参数更新公式",
+    "href": "posts/machine-learning-3/index.html#参数更新公式",
+    "title": "机器学习笔记03",
+    "section": "3. 参数更新公式",
+    "text": "3. 参数更新公式\n在线性回归中，模型的预测函数为：\n\\[\nf_{w,b}(x)=wx+b\n\\]\n梯度下降的参数更新公式是：\n\\[\nw := w-\\alpha\\frac{\\partial J(w,b)}{\\partial w}\n\\]\n\\[\nb := b-\\alpha\\frac{\\partial J(w,b)}{\\partial b}\n\\]\n其中：\n\n\\(w\\) 和 \\(b\\)：模型参数。\n\\(\\alpha\\)：学习率，决定每次更新参数的步子有多大。\n\\(\\frac{\\partial J}{\\partial w}\\)：代价函数相对于 \\(w\\) 的偏导数。\n\\(\\frac{\\partial J}{\\partial b}\\)：代价函数相对于 \\(b\\) 的偏导数。\n\\(:=\\)：表示把右边计算出来的新值赋给左边。\n\n公式中的减号表示朝着代价下降的方向更新。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#线性回归中的梯度",
+    "href": "posts/machine-learning-3/index.html#线性回归中的梯度",
+    "title": "机器学习笔记03",
+    "section": "4. 线性回归中的梯度",
+    "text": "4. 线性回归中的梯度\n对于包含 \\(m\\) 个样本的训练集，代价函数为：\n\\[\nJ(w,b)=\\frac{1}{2m}\n\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)^2\n\\]\n对应的两个偏导数是：\n\\[\n\\frac{\\partial J(w,b)}{\\partial w}\n=\n\\frac{1}{m}\n\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)x^{(i)}\n\\]\n\\[\n\\frac{\\partial J(w,b)}{\\partial b}\n=\n\\frac{1}{m}\n\\sum_{i=1}^{m}\n\\left(f_{w,b}(x^{(i)})-y^{(i)}\\right)\n\\]\n可以把它们理解成：\n\n先计算每个样本的预测误差。\n把所有样本的误差按照公式汇总，得到 \\(w\\) 和 \\(b\\) 各自的更新方向。\n根据学习率调整参数。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#一次参数更新的例子",
+    "href": "posts/machine-learning-3/index.html#一次参数更新的例子",
+    "title": "机器学习笔记03",
+    "section": "5. 一次参数更新的例子",
+    "text": "5. 一次参数更新的例子\n假设有两条房屋数据：\n\n\n\n面积 \\(x\\)\n真实价格 \\(y\\)\n\n\n\n\n1\n300\n\n\n2\n500\n\n\n\n初始参数设为 \\(w=0\\)、\\(b=0\\)，所以模型对两套房的预测值都是 0。\n这时：\n\\[\n\\frac{\\partial J}{\\partial w}\n=\n\\frac{(0-300)\\times 1+(0-500)\\times 2}{2}\n=-650\n\\]\n\\[\n\\frac{\\partial J}{\\partial b}\n=\n\\frac{(0-300)+(0-500)}{2}\n=-400\n\\]\n假设学习率 \\(\\alpha=0.1\\)，更新后的参数为：\n\\[\nw=0-0.1\\times(-650)=65\n\\]\n\\[\nb=0-0.1\\times(-400)=40\n\\]\n更新后，模型的预测值变成：\n\n面积为 1 时：\\(65\\times1+40=105\\)\n面积为 2 时：\\(65\\times2+40=170\\)\n\n预测还不够准确，但比原来的 0 更接近真实价格。这只是一次更新；梯度下降会重复计算和调整参数，让代价继续降低。这里的学习率仅用于说明计算过程，不代表实际训练中都应该取这个值。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#为什么要同时更新-w-和-b",
+    "href": "posts/machine-learning-3/index.html#为什么要同时更新-w-和-b",
+    "title": "机器学习笔记03",
+    "section": "6. 为什么要同时更新 \\(w\\) 和 \\(b\\)",
+    "text": "6. 为什么要同时更新 \\(w\\) 和 \\(b\\)\n每一轮更新时，先用当前的 \\(w\\) 和 \\(b\\) 计算两个偏导数，再分别得到新的参数。\n也就是说，计算本轮的两个梯度时，都使用更新前的参数。然后再一起更新 \\(w\\) 和 \\(b\\)，开始下一轮计算。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#学习率的作用",
+    "href": "posts/machine-learning-3/index.html#学习率的作用",
+    "title": "机器学习笔记03",
+    "section": "7. 学习率的作用",
+    "text": "7. 学习率的作用\n学习率 \\(\\alpha\\) 控制每次参数更新的步幅：\n\n学习率太小：每次走得很短，代价下降得慢。\n学习率合适：参数逐步向代价更小的位置移动。\n学习率太大：可能跨过低点，来回震荡，甚至让代价越来越大。\n\n因此，梯度方向告诉我们往哪里走，学习率告诉我们每次走多远。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降的重复过程",
+    "href": "posts/machine-learning-3/index.html#梯度下降的重复过程",
+    "title": "机器学习笔记03",
+    "section": "8. 梯度下降的重复过程",
+    "text": "8. 梯度下降的重复过程\n梯度下降的基本步骤是：\n\n初始化参数 \\(w\\) 和 \\(b\\)。\n使用当前参数计算所有训练样本的预测值。\n根据预测误差计算 \\(\\frac{\\partial J}{\\partial w}\\) 和 \\(\\frac{\\partial J}{\\partial b}\\)。\n使用学习率更新 \\(w\\) 和 \\(b\\)。\n重复以上过程，直到代价不再明显下降，或达到预设的迭代次数。\n\n一次完整的参数更新称为一次迭代。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降的可视化",
+    "href": "posts/machine-learning-3/index.html#梯度下降的可视化",
+    "title": "机器学习笔记03",
+    "section": "9. 梯度下降的可视化",
+    "text": "9. 梯度下降的可视化\n如果固定 \\(b\\)，只观察 \\(w\\) 和代价 \\(J\\) 的关系，代价函数会形成一条曲线。梯度下降会沿着曲线的下坡方向移动。\n如果同时观察 \\(w\\)、\\(b\\) 和代价 \\(J(w,b)\\)，可以把代价函数想象成一个碗形曲面。每次更新参数，就像沿着曲面往低处走一步。\n在线性回归的平方误差代价函数中，曲面是凸的，最低点就是代价最小的位置。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#本篇总结",
+    "href": "posts/machine-learning-3/index.html#本篇总结",
+    "title": "机器学习笔记03",
+    "section": "10. 本篇总结",
+    "text": "10. 本篇总结\n梯度下降通过计算代价函数对参数的偏导数，反复调整模型参数：\n\\[\n\\text{新参数}\n=\n\\text{旧参数}\n-\n\\text{学习率}\n\\times\n\\text{代价函数的梯度}\n\\]"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html",
+    "href": "experiments/machine-learning-1.html",
+    "title": "线性回归模型",
+    "section": "",
+    "text": "这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库\nimport numpy as np\nimport matplotlib.pyplot as plt\n#plt.style.use('./deeplearning.mplstyle')"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html#问题描述",
+    "href": "experiments/machine-learning-1.html#问题描述",
+    "title": "线性回归模型",
+    "section": "问题描述",
+    "text": "问题描述\n我们用两套房屋的数据来练习线性回归：\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1.0\n300\n\n\n2.0\n500\n\n\n\n接下来让模型根据房屋面积预测房价。\n\n# x_train 是输入：房屋面积\n# y_train 是输出：房屋价格\nx_train = np.array([1.0, 2.0])\ny_train = np.array([300.0, 500.0])\n\nprint(f\"x_train:\", x_train)\nprint(f\"y_train:\", y_train)\n\nx_train: [1. 2.]\ny_train: [300. 500.]"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html#训练样本的数量",
+    "href": "experiments/machine-learning-1.html#训练样本的数量",
+    "title": "线性回归模型",
+    "section": "训练样本的数量",
+    "text": "训练样本的数量\n训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 m 表示样本数量。\n\n# m表示训练样本的数量\nprint(f\"x_train: {x_train.shape[0]}\")\nm = x_train.shape[0]\nprint(f\"训练样本的数量是: {m}\")\n\nx_train: 2\n训练样本的数量是: 2\n\n\n用len()再数一次样本，和x_train.shape[0]做的是同一件事\n\n# m表示训练样本数量\nm = len(x_train)\nprint(f\"训练样本的数量是：{m}\")\n\n训练样本的数量是：2"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html#查看一个训练样本",
+    "href": "experiments/machine-learning-1.html#查看一个训练样本",
+    "title": "线性回归模型",
+    "section": "查看一个训练样本",
+    "text": "查看一个训练样本\nPython 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。\n\ni=0 #把i改成1，就能看到第二个训练样本的面积和价格\nx_i=x_train[i]\ny_i=y_train[i]\nprint(f\"(x^i, y^i) = ({x_i}, {y_i})\")\n\n(x^i, y^i) = (1.0, 300.0)"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html#绘制训练数据",
+    "href": "experiments/machine-learning-1.html#绘制训练数据",
+    "title": "线性回归模型",
+    "section": "绘制训练数据",
+    "text": "绘制训练数据\n横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本\n\n# 画出训练数据点：红色叉号\nplt.scatter(x_train, y_train, marker='x', c='r')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\n\n# 显示图表\nplt.show()"
+  },
+  {
+    "objectID": "experiments/machine-learning-1.html#设置模型参数",
+    "href": "experiments/machine-learning-1.html#设置模型参数",
+    "title": "线性回归模型",
+    "section": "设置模型参数",
+    "text": "设置模型参数\n线性模型的公式是 \\(f_{w,b}(x)=wx+b\\)。\n先给参数 \\(w\\) 和 \\(b\\) 设定初始值，用模型计算预测结果。\n\nw = 100\nb = 100\nprint(f\"w = {w}, b = {b}\")\n\nw = 100, b = 100\n\n\n手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：\n\nprediction_0 = w * x_train[0] + b\nprediction_1 = w * x_train[1] + b\n\nprint(f\"第 1 套房的预测价格：{prediction_0}\")\nprint(f\"第 2 套房的预测价格：{prediction_1}\")\n\n第 1 套房的预测价格：200.0\n第 2 套房的预测价格：300.0\n\n\n写成可重复使用的函数\n\ndef compute_model_output(x, w, b):\n    \"\"\"\n    计算线性模型对每个输入的预测值。\n    x 是输入数据，w 和 b 是模型参数。\n    \"\"\"\n    m = x.shape[0]\n    f_wb = np.zeros(m)\n\n    for i in range(m):\n        f_wb[i] = w * x[i] + b\n\n    return f_wb\n\n\ntmp_f_wb = compute_model_output(x_train, w, b)\n\n#画出模型预测的直线\nplt.plot(x_train, tmp_f_wb, c='b', label='Our Prediction')\n\n#画出真实数据点\nplt.scatter(x_train, y_train, marker='x', c='r', label='Actual Values')\n\n# 设置图表标题和坐标轴标签\nplt.title(\"Housing Prices\")\nplt.xlabel(\"Size (1000 sqft)\")\nplt.ylabel(\"Price (1000 $)\")\nplt.legend()\nplt.show()\n\n\n\n\n\n\n\n\n\nw = 200\nb = 100\nx_i = 1.2\ncost_1200sqft = w * x_i + b\nprint(f\"房屋面积为 1200 平方英尺的预测价格：{cost_1200sqft}\")\n\n房屋面积为 1200 平方英尺的预测价格：340.0"
+  }
+]

@@ -1,0 +1,583 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss  xmlns:atom="http://www.w3.org/2005/Atom" 
+      xmlns:media="http://search.yahoo.com/mrss/" 
+      xmlns:content="http://purl.org/rss/1.0/modules/content/" 
+      xmlns:dc="http://purl.org/dc/elements/1.1/" 
+      version="2.0">
+<channel>
+<title>zlx Machine Learning Lab</title>
+<link>https://zlx0613.github.io/</link>
+<atom:link href="https://zlx0613.github.io/index.xml" rel="self" type="application/rss+xml"/>
+<description>记录学习、代码与日常</description>
+<generator>quarto-1.11.9</generator>
+<lastBuildDate>Tue, 08 Dec 2026 16:00:00 GMT</lastBuildDate>
+<item>
+  <title>机器学习笔记03</title>
+  <dc:creator>zlx0613 </dc:creator>
+  <link>https://zlx0613.github.io/posts/machine-learning-3/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="学习进度" class="level2">
+<h2 class="anchored" data-anchor-id="学习进度">学习进度</h2>
+<ul>
+<li>[x]梯度下降</li>
+</ul>
+</section>
+<section id="梯度下降解决什么问题" class="level2">
+<h2 class="anchored" data-anchor-id="梯度下降解决什么问题">1. 梯度下降解决什么问题</h2>
+<p>在线性回归中，代价函数 <img src="https://latex.codecogs.com/png.latex?J(w,b)"> 用来衡量模型预测得有多准确。我们希望找到合适的参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，让代价函数尽可能小。</p>
+<p>梯度下降是一种<strong>逐步调整参数、寻找较小代价</strong>的方法。它不是一种新的模型，而是一种帮助模型找到合适参数的优化算法。</p>
+</section>
+<section id="梯度下降的直观理解" class="level2">
+<h2 class="anchored" data-anchor-id="梯度下降的直观理解">2. 梯度下降的直观理解</h2>
+<p>可以把代价函数想象成一座山：</p>
+<ul>
+<li>山上的每个位置代表一组参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">。</li>
+<li>这个位置的高度代表这组参数对应的代价 <img src="https://latex.codecogs.com/png.latex?J(w,b)">。</li>
+<li>我们希望沿着下坡的方向，一步一步走到低处。</li>
+</ul>
+<p>梯度表示代价增加最快的方向。因此，梯度下降每次沿着<strong>梯度的反方向</strong>更新参数，让代价降低。</p>
+</section>
+<section id="参数更新公式" class="level2">
+<h2 class="anchored" data-anchor-id="参数更新公式">3. 参数更新公式</h2>
+<p>在线性回归中，模型的预测函数为：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af_%7Bw,b%7D(x)=wx+b%0A"></p>
+<p>梯度下降的参数更新公式是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aw%20:=%20w-%5Calpha%5Cfrac%7B%5Cpartial%20J(w,b)%7D%7B%5Cpartial%20w%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ab%20:=%20b-%5Calpha%5Cfrac%7B%5Cpartial%20J(w,b)%7D%7B%5Cpartial%20b%7D%0A"></p>
+<p>其中：</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">：模型参数。</li>
+<li><img src="https://latex.codecogs.com/png.latex?%5Calpha">：学习率，决定每次更新参数的步子有多大。</li>
+<li><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20w%7D">：代价函数相对于 <img src="https://latex.codecogs.com/png.latex?w"> 的偏导数。</li>
+<li><img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20b%7D">：代价函数相对于 <img src="https://latex.codecogs.com/png.latex?b"> 的偏导数。</li>
+<li><img src="https://latex.codecogs.com/png.latex?:=">：表示把右边计算出来的新值赋给左边。</li>
+</ul>
+<p>公式中的减号表示朝着代价下降的方向更新。</p>
+</section>
+<section id="线性回归中的梯度" class="level2">
+<h2 class="anchored" data-anchor-id="线性回归中的梯度">4. 线性回归中的梯度</h2>
+<p>对于包含 <img src="https://latex.codecogs.com/png.latex?m"> 个样本的训练集，代价函数为：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ(w,b)=%5Cfrac%7B1%7D%7B2m%7D%0A%5Csum_%7Bi=1%7D%5E%7Bm%7D%0A%5Cleft(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D%5Cright)%5E2%0A"></p>
+<p>对应的两个偏导数是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B%5Cpartial%20J(w,b)%7D%7B%5Cpartial%20w%7D%0A=%0A%5Cfrac%7B1%7D%7Bm%7D%0A%5Csum_%7Bi=1%7D%5E%7Bm%7D%0A%5Cleft(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D%5Cright)x%5E%7B(i)%7D%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B%5Cpartial%20J(w,b)%7D%7B%5Cpartial%20b%7D%0A=%0A%5Cfrac%7B1%7D%7Bm%7D%0A%5Csum_%7Bi=1%7D%5E%7Bm%7D%0A%5Cleft(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D%5Cright)%0A"></p>
+<p>可以把它们理解成：</p>
+<ol type="1">
+<li>先计算每个样本的预测误差。</li>
+<li>把所有样本的误差按照公式汇总，得到 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 各自的更新方向。</li>
+<li>根据学习率调整参数。</li>
+</ol>
+</section>
+<section id="一次参数更新的例子" class="level2">
+<h2 class="anchored" data-anchor-id="一次参数更新的例子">5. 一次参数更新的例子</h2>
+<p>假设有两条房屋数据：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">面积 <img src="https://latex.codecogs.com/png.latex?x"></th>
+<th style="text-align: right;">真实价格 <img src="https://latex.codecogs.com/png.latex?y"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+<p>初始参数设为 <img src="https://latex.codecogs.com/png.latex?w=0">、<img src="https://latex.codecogs.com/png.latex?b=0">，所以模型对两套房的预测值都是 0。</p>
+<p>这时：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20w%7D%0A=%0A%5Cfrac%7B(0-300)%5Ctimes%201+(0-500)%5Ctimes%202%7D%7B2%7D%0A=-650%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20b%7D%0A=%0A%5Cfrac%7B(0-300)+(0-500)%7D%7B2%7D%0A=-400%0A"></p>
+<p>假设学习率 <img src="https://latex.codecogs.com/png.latex?%5Calpha=0.1">，更新后的参数为：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aw=0-0.1%5Ctimes(-650)=65%0A"></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Ab=0-0.1%5Ctimes(-400)=40%0A"></p>
+<p>更新后，模型的预测值变成：</p>
+<ul>
+<li>面积为 1 时：<img src="https://latex.codecogs.com/png.latex?65%5Ctimes1+40=105"></li>
+<li>面积为 2 时：<img src="https://latex.codecogs.com/png.latex?65%5Ctimes2+40=170"></li>
+</ul>
+<p>预测还不够准确，但比原来的 0 更接近真实价格。这只是一次更新；梯度下降会重复计算和调整参数，让代价继续降低。这里的学习率仅用于说明计算过程，不代表实际训练中都应该取这个值。</p>
+</section>
+<section id="为什么要同时更新-w-和-b" class="level2">
+<h2 class="anchored" data-anchor-id="为什么要同时更新-w-和-b">6. 为什么要同时更新 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"></h2>
+<p>每一轮更新时，先用当前的 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 计算两个偏导数，再分别得到新的参数。</p>
+<p>也就是说，计算本轮的两个梯度时，都使用更新前的参数。然后再一起更新 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，开始下一轮计算。</p>
+</section>
+<section id="学习率的作用" class="level2">
+<h2 class="anchored" data-anchor-id="学习率的作用">7. 学习率的作用</h2>
+<p>学习率 <img src="https://latex.codecogs.com/png.latex?%5Calpha"> 控制每次参数更新的步幅：</p>
+<ul>
+<li>学习率太小：每次走得很短，代价下降得慢。</li>
+<li>学习率合适：参数逐步向代价更小的位置移动。</li>
+<li>学习率太大：可能跨过低点，来回震荡，甚至让代价越来越大。</li>
+</ul>
+<p>因此，梯度方向告诉我们往哪里走，学习率告诉我们每次走多远。</p>
+</section>
+<section id="梯度下降的重复过程" class="level2">
+<h2 class="anchored" data-anchor-id="梯度下降的重复过程">8. 梯度下降的重复过程</h2>
+<p>梯度下降的基本步骤是：</p>
+<ol type="1">
+<li>初始化参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">。</li>
+<li>使用当前参数计算所有训练样本的预测值。</li>
+<li>根据预测误差计算 <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20w%7D"> 和 <img src="https://latex.codecogs.com/png.latex?%5Cfrac%7B%5Cpartial%20J%7D%7B%5Cpartial%20b%7D">。</li>
+<li>使用学习率更新 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">。</li>
+<li>重复以上过程，直到代价不再明显下降，或达到预设的迭代次数。</li>
+</ol>
+<p>一次完整的参数更新称为一次迭代。</p>
+</section>
+<section id="梯度下降的可视化" class="level2">
+<h2 class="anchored" data-anchor-id="梯度下降的可视化">9. 梯度下降的可视化</h2>
+<p>如果固定 <img src="https://latex.codecogs.com/png.latex?b">，只观察 <img src="https://latex.codecogs.com/png.latex?w"> 和代价 <img src="https://latex.codecogs.com/png.latex?J"> 的关系，代价函数会形成一条曲线。梯度下降会沿着曲线的下坡方向移动。</p>
+<p>如果同时观察 <img src="https://latex.codecogs.com/png.latex?w">、<img src="https://latex.codecogs.com/png.latex?b"> 和代价 <img src="https://latex.codecogs.com/png.latex?J(w,b)">，可以把代价函数想象成一个碗形曲面。每次更新参数，就像沿着曲面往低处走一步。</p>
+<p>在线性回归的平方误差代价函数中，曲面是凸的，最低点就是代价最小的位置。</p>
+</section>
+<section id="本篇总结" class="level2">
+<h2 class="anchored" data-anchor-id="本篇总结">10. 本篇总结</h2>
+<p>梯度下降通过计算代价函数对参数的偏导数，反复调整模型参数：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Ctext%7B%E6%96%B0%E5%8F%82%E6%95%B0%7D%0A=%0A%5Ctext%7B%E6%97%A7%E5%8F%82%E6%95%B0%7D%0A-%0A%5Ctext%7B%E5%AD%A6%E4%B9%A0%E7%8E%87%7D%0A%5Ctimes%0A%5Ctext%7B%E4%BB%A3%E4%BB%B7%E5%87%BD%E6%95%B0%E7%9A%84%E6%A2%AF%E5%BA%A6%7D%0A"></p>
+
+
+</section>
+
+ ]]></description>
+  <category>机器学习，课程笔记</category>
+  <guid>https://zlx0613.github.io/posts/machine-learning-3/</guid>
+  <pubDate>Tue, 08 Dec 2026 16:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>机器学习笔记02</title>
+  <dc:creator>zlx0613 </dc:creator>
+  <link>https://zlx0613.github.io/posts/machine-learning-2/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="学习进度" class="level2">
+<h2 class="anchored" data-anchor-id="学习进度">学习进度</h2>
+<ul>
+<li>[x]代价函数</li>
+<li>[x]代价函数的直观理解</li>
+<li>[x]代价函数的可视化</li>
+</ul>
+</section>
+<section id="代价函数" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数">1.代价函数</h2>
+<p>代价函数告诉我们模型表现的怎么样，以便我们让他表现的更好。 线性回归会根据输入预测结果。代价函数用来衡量：模型的预测结果和真实结果相差多远 对于一个样本，模型的预测值是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af_%7Bw,b%7D(x)=wx+b%0A"> 其中，<img src="https://latex.codecogs.com/png.latex?x">是输入特征，<img src="https://latex.codecogs.com/png.latex?w"> <img src="https://latex.codecogs.com/png.latex?b">是模型参数 对于包含 <img src="https://latex.codecogs.com/png.latex?m"> 个样本的训练集，线性回归的代价函数是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ(w,b)=%5Cfrac%7B1%7D%7B2m%7D%5Csum_%7Bi=1%7D%5E%7Bm%7D%5Cleft(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D%5Cright)%5E2%0A"></p>
+<p>其中：</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.latex?x%5E%7B(i)%7D">：第 <img src="https://latex.codecogs.com/png.latex?i"> 个样本的输入</li>
+<li><img src="https://latex.codecogs.com/png.latex?y%5E%7B(i)%7D">：第 <img src="https://latex.codecogs.com/png.latex?i"> 个样本的真实结果</li>
+<li><img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x%5E%7B(i)%7D)">：模型对第 <img src="https://latex.codecogs.com/png.latex?i"> 个样本的预测</li>
+<li><img src="https://latex.codecogs.com/png.latex?m">：训练样本的数量</li>
+</ul>
+<p>代价函数会把每个样本的预测误差平方后求平均，再除以2。平方可以避免正误差和负误差相互抵消，也会让较大的误差受到更明显的惩罚。</p>
+</section>
+<section id="代价函数的直观理解" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数的直观理解">2.代价函数的直观理解</h2>
+<p>可以把代价函数想成模型的“总失误分数”：</p>
+<ul>
+<li>预测值越接近真实值，代价越小。</li>
+<li>预测值和真实值相差越大，代价越大。</li>
+<li>训练模型时，我们希望找到合适的 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，让代价函数尽可能小。</li>
+</ul>
+<p>例如，用房屋面积预测价格。假设面积 <img src="https://latex.codecogs.com/png.latex?x"> 的单位是“千平方英尺”，房价 <img src="https://latex.codecogs.com/png.latex?y"> 的单位是“千美元”，训练数据是：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">面积 <img src="https://latex.codecogs.com/png.latex?x"></th>
+<th style="text-align: right;">真实价格 <img src="https://latex.codecogs.com/png.latex?y"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+<p>如果模型是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af_%7Bw,b%7D(x)=200x+100%0A"></p>
+<p>那么：</p>
+<ul>
+<li>面积为 1 时，预测价格为 300。</li>
+<li>面积为 2 时，预测价格为 500。</li>
+</ul>
+<p>这两个预测都与真实值相同，因此这个例子里的代价为 0。</p>
+<p>这里的代价不是“某一套房预测错了多少”，而是模型在<strong>整组训练数据上的总体误差</strong>。代价越小，说明模型对这组训练数据拟合得越好。</p>
+</section>
+<section id="代价函数的可视化" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数的可视化">3. 代价函数的可视化</h2>
+<p>可以从两个角度看代价函数：</p>
+<section id="看预测线与真实数据点" class="level3">
+<h3 class="anchored" data-anchor-id="看预测线与真实数据点">看预测线与真实数据点</h3>
+<p>把真实房屋数据画成点，再画出模型的预测直线。每个数据点到预测线的竖直距离，代表该样本的预测误差。</p>
+<p>这些误差经过平方并汇总，就形成了代价函数。点离预测线越远，代价通常越大。</p>
+</section>
+<section id="看参数与代价之间的关系" class="level3">
+<h3 class="anchored" data-anchor-id="看参数与代价之间的关系">看参数与代价之间的关系</h3>
+<p>先固定 <img src="https://latex.codecogs.com/png.latex?b=100">，只改变参数 <img src="https://latex.codecogs.com/png.latex?w">，再观察代价 <img src="https://latex.codecogs.com/png.latex?J(w,100)"> 怎么变化。画出来会是一条开口向上的曲线：</p>
+<ul>
+<li>横轴是参数 <img src="https://latex.codecogs.com/png.latex?w">。</li>
+<li>纵轴是代价 <img src="https://latex.codecogs.com/png.latex?J">。</li>
+<li>曲线最低点表示在当前固定 <img src="https://latex.codecogs.com/png.latex?b"> 的条件下，代价最小的 <img src="https://latex.codecogs.com/png.latex?w">。</li>
+</ul>
+<p>如果同时改变 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，代价函数可以想象成一个碗形曲面。训练过程就是寻找这个曲面的低点。</p>
+<blockquote class="blockquote">
+<p>这张曲线只是固定 <img src="https://latex.codecogs.com/png.latex?b">、改变 <img src="https://latex.codecogs.com/png.latex?w"> 时的结果。完整模型的代价还会同时受到 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 的影响。</p>
+</blockquote>
+</section>
+</section>
+<section id="完整实验代码" class="level2">
+<h2 class="anchored" data-anchor-id="完整实验代码">完整实验代码</h2>
+<p>代码和运行结果放在下面的 Notebook 中。</p>
+</section>
+<div class="quarto-embed-nb-cell">
+<section id="代价函数-1" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数-1">代价函数</h2>
+<p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
+</section>
+<section id="问题描述" class="level2">
+<h2 class="anchored" data-anchor-id="问题描述">问题描述</h2>
+<p>我们希望建立一个模型，根据房屋面积预测房价。沿用上一节实验中的两个样本：</p>
+<ul>
+<li>面积为 1000 平方英尺的房屋，售价为 30 万美元。</li>
+<li>面积为 2000 平方英尺的房屋，售价为 50 万美元。</li>
+</ul>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">房屋面积（千平方英尺）</th>
+<th style="text-align: right;">房价（千美元）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="代价函数-2" class="level2">
+<h2 class="anchored" data-anchor-id="代价函数-2">代价函数</h2>
+<p>代价函数用来衡量模型的预测结果与真实结果之间的差距。 代价越小，说明模型的预测整体越接近真实值。</p>
+<p>对于只有一个特征的线性回归，预测公式是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Af_%7Bw,b%7D(x)=wx+b%0A"></p>
+<p>代价函数是：</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AJ(w,b)=%5Cfrac%7B1%7D%7B2m%7D%5Csum_%7Bi=0%7D%5E%7Bm-1%7D%0A%5Cleft(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D%5Cright)%5E2%0A"></p>
+<p>其中：</p>
+<ul>
+<li><img src="https://latex.codecogs.com/png.latex?m"> 表示训练样本的数量。</li>
+<li><img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x%5E%7B(i)%7D)"> 表示模型对第 <img src="https://latex.codecogs.com/png.latex?i"> 个样本的预测值。</li>
+<li><img src="https://latex.codecogs.com/png.latex?y%5E%7B(i)%7D"> 表示第 <img src="https://latex.codecogs.com/png.latex?i"> 个样本的真实值。</li>
+<li>两者相减后平方，再把所有样本的误差加起来，最后除以 <img src="https://latex.codecogs.com/png.latex?2m">。</li>
+</ul>
+<p>我们的目标是找到一个模型 <img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x)=wx+b">。通过调整参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，让模型根据输入 <img src="https://latex.codecogs.com/png.latex?x"> 尽可能准确地预测房价。代价用于衡量模型在训练数据上的预测效果。</p>
+<p>如果选择合适的 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">，使预测值 <img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x%5E%7B(i)%7D)"> 与真实值 <img src="https://latex.codecogs.com/png.latex?y%5E%7B(i)%7D"> 相同，那么平方误差 <img src="https://latex.codecogs.com/png.latex?(f_%7Bw,b%7D(x%5E%7B(i)%7D)-y%5E%7B(i)%7D)%5E2"> 就会变成 <img src="https://latex.codecogs.com/png.latex?0">，代价也会达到最小。在这个只有两个样本的例子中，我们可以找到这样的参数。</p>
+<p>上一节实验已经得到 <img src="https://latex.codecogs.com/png.latex?b=100"> 是一个最优值。因此，这里先固定 <img src="https://latex.codecogs.com/png.latex?b=100">，再观察参数 <img src="https://latex.codecogs.com/png.latex?w"> 对代价的影响。</p>
+<section id="更多训练数据" class="level3">
+<h3 class="anchored" data-anchor-id="更多训练数据">更多训练数据</h3>
+<p>观察包含更多数据点的情况很有帮助。这组数据中的点并不都落在同一条直线上。</p>
+<p>这意味着：对于这组数据，无法找到一条直线让所有预测值都与真实值完全相同，因此代价无法达到 <img src="https://latex.codecogs.com/png.latex?0">。我们要寻找的是让总体代价尽可能小的一组 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b">。</p>
+<div id="29b54a5d" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://zlx0613.github.io/posts/machine-learning-2/index_files/figure-html/..-..-experiments-machine-learning-2-cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+</section>
+<a class="quarto-notebook-link" id="nblink-1" href="..\..\experiments\machine-learning-2-preview.html#4b471d49">资源: 代价函数</a></div>
+
+
+
+ ]]></description>
+  <category>机器学习，课程笔记</category>
+  <guid>https://zlx0613.github.io/posts/machine-learning-2/</guid>
+  <pubDate>Mon, 07 Dec 2026 16:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>机器学习笔记01</title>
+  <dc:creator>zlx0613 </dc:creator>
+  <link>https://zlx0613.github.io/posts/machine-learning-1/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="学习进度" class="level2">
+<h2 class="anchored" data-anchor-id="学习进度">学习进度</h2>
+<ul>
+<li>[x]监督学习</li>
+<li>[x]无监督学习</li>
+<li>[x]线性回归模型</li>
+</ul>
+</section>
+<section id="监督学习" class="level2">
+<h2 class="anchored" data-anchor-id="监督学习">1. 监督学习</h2>
+<p>监督学习的两大类型：回归（regression）和分类（classification）</p>
+<section id="回归类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="回归类型的应用">回归类型的应用</h3>
+<p>从无数可能的数字中输出预测数字，例如预测房价</p>
+</section>
+<section id="分类类型的应用" class="level3">
+<h3 class="anchored" data-anchor-id="分类类型的应用">分类类型的应用</h3>
+<p>从可能的输出中预测一个类别，例如判断邮件是否为垃圾邮件</p>
+</section>
+</section>
+<section id="无监督学习" class="level2">
+<h2 class="anchored" data-anchor-id="无监督学习">2. 无监督学习</h2>
+<p>机器学习中使用最广泛。 之所以称之为无监督学习，是因为我们不试图监督算法为每一个问题给出所谓的正确答案，而是让算法自己找出有趣的东西或可能存在的模式及结构</p>
+<section id="聚类算法" class="level3">
+<h3 class="anchored" data-anchor-id="聚类算法">聚类算法</h3>
+<p>接受没有标签的数据，并尝试自动将其分组到簇中</p>
+</section>
+<section id="异常检测" class="level3">
+<h3 class="anchored" data-anchor-id="异常检测">异常检测</h3>
+</section>
+<section id="降维技术" class="level3">
+<h3 class="anchored" data-anchor-id="降维技术">降维技术</h3>
+<p>将一个大型数据集几乎神奇地压缩成一个更小的数据集，同时尽可能的减少损失</p>
+</section>
+</section>
+<section id="线性回归模型" class="level2">
+<h2 class="anchored" data-anchor-id="线性回归模型">3. 线性回归模型</h2>
+<p>相对简单容易处理,作为基础过度到复杂的非线性模型</p>
+</section>
+<section id="完整实验过程" class="level2">
+<h2 class="anchored" data-anchor-id="完整实验过程">完整实验过程</h2>
+<p>下面是我在 Notebook 中完成的实验，包含笔记、代码和运行结果。</p>
+</section>
+<div class="quarto-embed-nb-cell">
+<section id="线性回归模型-1" class="level2">
+<h2 class="anchored" data-anchor-id="线性回归模型-1">线性回归模型</h2>
+<p>这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库</p>
+</section>
+<section id="问题描述" class="level2">
+<h2 class="anchored" data-anchor-id="问题描述">问题描述</h2>
+<p>我们用两套房屋的数据来练习线性回归：</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">房屋面积（千平方英尺）</th>
+<th style="text-align: right;">房价（千美元）</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">500</td>
+</tr>
+</tbody>
+</table>
+<p>接下来让模型根据房屋面积预测房价。</p>
+<div id="7259fa1a" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-stdout">
+<pre><code>x_train: [1. 2.]
+y_train: [300. 500.]</code></pre>
+</div>
+</div>
+</section>
+<section id="训练样本的数量" class="level2">
+<h2 class="anchored" data-anchor-id="训练样本的数量">训练样本的数量</h2>
+<p>训练样本就是一组已知的输入和对应结果。这里有两套房屋的数据，所以样本数量是 2，课程用 <code>m</code> 表示样本数量。</p>
+<div id="1ea40335" class="cell" data-execution_count="17">
+<div class="cell-output cell-output-stdout">
+<pre><code>x_train: 2
+训练样本的数量是: 2</code></pre>
+</div>
+</div>
+<p>用len()再数一次样本，和x_train.shape[0]做的是同一件事</p>
+<div id="c5cd1efc" class="cell" data-execution_count="18">
+<div class="cell-output cell-output-stdout">
+<pre><code>训练样本的数量是：2</code></pre>
+</div>
+</div>
+</section>
+<section id="查看一个训练样本" class="level2">
+<h2 class="anchored" data-anchor-id="查看一个训练样本">查看一个训练样本</h2>
+<p>Python 从 0 开始数位置，因此第一个样本的编号是 0，第二个样本的编号是 1。用同一个编号分别从面积数组和房价数组取值，就能得到一组对应的数据。</p>
+<div id="7a18b789" class="cell" data-execution_count="19">
+<div class="cell-output cell-output-stdout">
+<pre><code>(x^i, y^i) = (1.0, 300.0)</code></pre>
+</div>
+</div>
+</section>
+<section id="绘制训练数据" class="level2">
+<h2 class="anchored" data-anchor-id="绘制训练数据">绘制训练数据</h2>
+<p>横轴表示房屋面积，纵轴表示房价。图上每一个红色的叉号代表一套房屋，也就是一个训练样本</p>
+<div id="af5e5d1b" class="cell" data-execution_count="20">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://zlx0613.github.io/posts/machine-learning-1/index_files/figure-html/..-..-experiments-machine-learning-1-cell-7-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="设置模型参数" class="level2">
+<h2 class="anchored" data-anchor-id="设置模型参数">设置模型参数</h2>
+<p>线性模型的公式是 <img src="https://latex.codecogs.com/png.latex?f_%7Bw,b%7D(x)=wx+b">。</p>
+<p>先给参数 <img src="https://latex.codecogs.com/png.latex?w"> 和 <img src="https://latex.codecogs.com/png.latex?b"> 设定初始值，用模型计算预测结果。</p>
+<div id="6bbe8ab4" class="cell" data-execution_count="21">
+<div class="cell-output cell-output-stdout">
+<pre><code>w = 100, b = 100</code></pre>
+</div>
+</div>
+<p>手动计算两组数据的预测值 先看看模型对每一个样本分别预测多少：</p>
+<div id="33757e05" class="cell" data-execution_count="22">
+<div class="cell-output cell-output-stdout">
+<pre><code>第 1 套房的预测价格：200.0
+第 2 套房的预测价格：300.0</code></pre>
+</div>
+</div>
+<p>写成可重复使用的函数</p>
+<div id="290138ca" class="cell" data-execution_count="24">
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="https://zlx0613.github.io/posts/machine-learning-1/index_files/figure-html/..-..-experiments-machine-learning-1-cell-11-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="b33d124d" class="cell" data-execution_count="25">
+<div class="cell-output cell-output-stdout">
+<pre><code>房屋面积为 1200 平方英尺的预测价格：340.0</code></pre>
+</div>
+</div>
+</section>
+<a class="quarto-notebook-link" id="nblink-1" href="..\..\experiments\machine-learning-1-preview.html#d50440a4">资源: 线性回归模型</a></div>
+
+
+
+ ]]></description>
+  <category>机器学习，课程笔记</category>
+  <guid>https://zlx0613.github.io/posts/machine-learning-1/</guid>
+  <pubDate>Wed, 25 Nov 2026 16:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>我的第一篇博客：从零搭建个人博客</title>
+  <dc:creator>zlx0613 </dc:creator>
+  <link>https://zlx0613.github.io/posts/my-first-post/</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="为什么想写博客" class="level2">
+<h2 class="anchored" data-anchor-id="为什么想写博客">为什么想写博客</h2>
+<p>我想开始写自己的博客，记录学习过程、实验和遇到的问题。以后学习机器学习时，也可以把真正理解过的知识和亲手完成的代码整理下来。</p>
+</section>
+<section id="我今天做了什么" class="level2">
+<h2 class="anchored" data-anchor-id="我今天做了什么">我今天做了什么</h2>
+<p>今天，我用 GitHub 创建了一个属于自己的公开仓库，并在电脑上安装、运行了 Quarto。随后，我用 Quarto 创建博客项目，在 VS Code 中打开文件，第一次看到了博客的本地预览。</p>
+</section>
+<section id="我认识的几个工具" class="level2">
+<h2 class="anchored" data-anchor-id="我认识的几个工具">我认识的几个工具</h2>
+<ul>
+<li><strong>GitHub</strong>：保存博客文件和代码。</li>
+<li><strong>Quarto</strong>：把文章整理并生成网页。</li>
+<li><strong>VS Code</strong>：编写和修改文章、代码。</li>
+<li><strong>本地预览</strong>：先在自己的电脑上检查网页效果。</li>
+</ul>
+<p>它们各自负责不同的事情。写好文章并保存后，我可以先本地预览；确认无误后，再学习如何把修改同步到 GitHub，让网站对外发布。</p>
+</section>
+<section id="这次遇到的小问题" class="level2">
+<h2 class="anchored" data-anchor-id="这次遇到的小问题">这次遇到的小问题</h2>
+<p>一开始，我在 PowerShell 当前所在的目录里创建了博客项目，差点把文件放到错误的位置。后来我进入 <code>D:\GitHub\zlx0613.github.io</code> 仓库目录，再运行创建命令，项目文件才出现在正确的地方。</p>
+<p>我也发现，Quarto 的创建命令不一定能直接创建单篇博客文章。于是我在 VS Code 的 <code>posts</code> 文件夹里新建文章文件夹，再创建 <code>index.qmd</code> 作为文章源文件。</p>
+</section>
+<section id="我现在理解的写作流程" class="level2">
+<h2 class="anchored" data-anchor-id="我现在理解的写作流程">我现在理解的写作流程</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" style="background: #f1f3f5;"><pre class="sourceCode numberSource text number-lines code-with-copy"><code class="sourceCode"><span id="cb1-1">在 VS Code 编写 index.qmd</span>
+<span id="cb1-2">          ↓</span>
+<span id="cb1-3">保存文章</span>
+<span id="cb1-4">          ↓</span>
+<span id="cb1-5">用 Quarto 本地预览</span>
+<span id="cb1-6">          ↓</span>
+<span id="cb1-7">检查标题、文字和排版</span>
+<span id="cb1-8">          ↓</span>
+<span id="cb1-9">之后再同步到 GitHub 发布</span></code></pre></div></div>
+</section>
+<section id="我的第一个-python-程序" class="level2">
+<h2 class="anchored" data-anchor-id="我的第一个-python-程序">我的第一个 Python 程序</h2>
+<p>下面是我的示例代码：</p>
+<div class="code-with-filename">
+<div class="code-with-filename-file">
+<pre><strong>hello.py</strong></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2" data-filename="hello.py" style="background: #f1f3f5;"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><span class="kw" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">def</span> greet(name):</span>
+<span id="cb2-2">    <span class="cf" style="color: #003B4F;
+background-color: null;
+font-weight: bold;
+font-style: inherit;">return</span> <span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">f"你好，</span><span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">{</span>name<span class="sc" style="color: #5E5E5E;
+background-color: null;
+font-style: inherit;">}</span><span class="ss" style="color: #20794D;
+background-color: null;
+font-style: inherit;">！"</span></span>
+<span id="cb2-3"></span>
+<span id="cb2-4"><span class="bu" style="color: null;
+background-color: null;
+font-style: inherit;">print</span>(greet(<span class="st" style="color: #20794D;
+background-color: null;
+font-style: inherit;">"世界"</span>))</span></code></pre></div></div>
+</div>
+<p>这里的 <code>print()</code> 用来输出文字。</p>
+</section>
+<section id="终端命令" class="level2">
+<h2 class="anchored" data-anchor-id="终端命令">终端命令</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3" style="background: #f1f3f5;"><pre class="sourceCode numberSource bash number-lines code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><span class="ex" style="color: null;
+background-color: null;
+font-style: inherit;">python</span> hello.py</span></code></pre></div></div>
+
+
+</section>
+
+ ]]></description>
+  <category>博客</category>
+  <category>学习记录</category>
+  <guid>https://zlx0613.github.io/posts/my-first-post/</guid>
+  <pubDate>Tue, 24 Nov 2026 16:00:00 GMT</pubDate>
+</item>
+</channel>
+</rss>
