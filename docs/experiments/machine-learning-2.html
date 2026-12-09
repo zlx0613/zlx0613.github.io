@@ -320,100 +320,103 @@ J(w,b)=\frac{1}{2m}\sum_{i=0}^{m-1}
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-label="1"></a>x_train <span class="op">=</span> np.array([<span class="fl">1.0</span>,<span class="fl">1.7</span>,<span class="fl">2.0</span>,<span class="fl">2.5</span>,<span class="fl">3.0</span>,<span class="fl">3.2</span>])</span>
 <span id="cb4-2"><a href="#cb4-2" aria-label="2"></a>y_train <span class="op">=</span> np.array([<span class="dv">250</span>,<span class="dv">300</span>,<span class="dv">480</span>,<span class="dv">430</span>,<span class="dv">630</span>,<span class="dv">730</span>])</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
+<div id="ff9c08ac" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="op">%</span>matplotlib inline</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
 <div id="29b54a5d" class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-label="1"></a><span class="co"># 选一组参数作为示例</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-label="2"></a>w_selected <span class="op">=</span> <span class="dv">200</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-label="3"></a>b_selected <span class="op">=</span> <span class="op">-</span><span class="dv">100</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-label="4"></a></span>
-<span id="cb5-5"><a href="#cb5-5" aria-label="5"></a><span class="co"># 计算这组参数下的预测值</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-label="6"></a>y_pred_selected <span class="op">=</span> w_selected <span class="op">*</span> x_train <span class="op">+</span> b_selected</span>
-<span id="cb5-7"><a href="#cb5-7" aria-label="7"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-label="8"></a><span class="co"># 生成不同的 w 和 b，用来计算代价</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-label="9"></a>w_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">100</span>)</span>
-<span id="cb5-10"><a href="#cb5-10" aria-label="10"></a>b_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">250</span>, <span class="dv">350</span>, <span class="dv">100</span>)</span>
-<span id="cb5-11"><a href="#cb5-11" aria-label="11"></a>W, B <span class="op">=</span> np.meshgrid(w_values, b_values)</span>
-<span id="cb5-12"><a href="#cb5-12" aria-label="12"></a>J_values <span class="op">=</span> np.zeros_like(W)</span>
-<span id="cb5-13"><a href="#cb5-13" aria-label="13"></a></span>
-<span id="cb5-14"><a href="#cb5-14" aria-label="14"></a><span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">0</span>]):</span>
-<span id="cb5-15"><a href="#cb5-15" aria-label="15"></a>    <span class="cf">for</span> col <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">1</span>]):</span>
-<span id="cb5-16"><a href="#cb5-16" aria-label="16"></a>        J_values[row, col] <span class="op">=</span> compute_cost(</span>
-<span id="cb5-17"><a href="#cb5-17" aria-label="17"></a>            x_train, y_train, W[row, col], B[row, col]</span>
-<span id="cb5-18"><a href="#cb5-18" aria-label="18"></a>        )</span>
-<span id="cb5-19"><a href="#cb5-19" aria-label="19"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-label="20"></a><span class="co"># 找出这组网格中代价最小的位置</span></span>
-<span id="cb5-21"><a href="#cb5-21" aria-label="21"></a>min_index <span class="op">=</span> np.unravel_index(np.argmin(J_values), J_values.shape)</span>
-<span id="cb5-22"><a href="#cb5-22" aria-label="22"></a>w_min <span class="op">=</span> W[min_index]</span>
-<span id="cb5-23"><a href="#cb5-23" aria-label="23"></a>b_min <span class="op">=</span> B[min_index]</span>
-<span id="cb5-24"><a href="#cb5-24" aria-label="24"></a>j_min <span class="op">=</span> J_values[min_index]</span>
-<span id="cb5-25"><a href="#cb5-25" aria-label="25"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-label="26"></a><span class="co"># 创建左上、右上和下方三个绘图区</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-label="27"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">11</span>))</span>
-<span id="cb5-28"><a href="#cb5-28" aria-label="28"></a>grid <span class="op">=</span> fig.add_gridspec(<span class="dv">2</span>, <span class="dv">2</span>, height_ratios<span class="op">=</span>[<span class="dv">1</span>, <span class="fl">1.2</span>])</span>
-<span id="cb5-29"><a href="#cb5-29" aria-label="29"></a></span>
-<span id="cb5-30"><a href="#cb5-30" aria-label="30"></a>ax1 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">0</span>])</span>
-<span id="cb5-31"><a href="#cb5-31" aria-label="31"></a>ax2 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">1</span>])</span>
-<span id="cb5-32"><a href="#cb5-32" aria-label="32"></a>ax3 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">1</span>, :], projection<span class="op">=</span><span class="st">"3d"</span>)</span>
-<span id="cb5-33"><a href="#cb5-33" aria-label="33"></a></span>
-<span id="cb5-34"><a href="#cb5-34" aria-label="34"></a><span class="co"># 左上：训练数据、预测直线和每个样本的误差</span></span>
-<span id="cb5-35"><a href="#cb5-35" aria-label="35"></a>x_line <span class="op">=</span> np.linspace(np.<span class="bu">min</span>(x_train), np.<span class="bu">max</span>(x_train), <span class="dv">100</span>)</span>
-<span id="cb5-36"><a href="#cb5-36" aria-label="36"></a>y_line <span class="op">=</span> w_selected <span class="op">*</span> x_line <span class="op">+</span> b_selected</span>
-<span id="cb5-37"><a href="#cb5-37" aria-label="37"></a></span>
-<span id="cb5-38"><a href="#cb5-38" aria-label="38"></a>ax1.scatter(x_train, y_train, color<span class="op">=</span><span class="st">"red"</span>, marker<span class="op">=</span><span class="st">"x"</span>, s<span class="op">=</span><span class="dv">80</span>, label<span class="op">=</span><span class="st">"真实房价"</span>)</span>
-<span id="cb5-39"><a href="#cb5-39" aria-label="39"></a>ax1.plot(x_line, y_line, color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"预测直线"</span>)</span>
-<span id="cb5-40"><a href="#cb5-40" aria-label="40"></a></span>
-<span id="cb5-41"><a href="#cb5-41" aria-label="41"></a><span class="cf">for</span> x, y, prediction <span class="kw">in</span> <span class="bu">zip</span>(x_train, y_train, y_pred_selected):</span>
-<span id="cb5-42"><a href="#cb5-42" aria-label="42"></a>    ax1.plot(</span>
-<span id="cb5-43"><a href="#cb5-43" aria-label="43"></a>        [x, x], [y, prediction],</span>
-<span id="cb5-44"><a href="#cb5-44" aria-label="44"></a>        color<span class="op">=</span><span class="st">"purple"</span>, linestyle<span class="op">=</span><span class="st">":"</span>, linewidth<span class="op">=</span><span class="dv">2</span></span>
-<span id="cb5-45"><a href="#cb5-45" aria-label="45"></a>    )</span>
-<span id="cb5-46"><a href="#cb5-46" aria-label="46"></a>    error_contribution <span class="op">=</span> (prediction <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
-<span id="cb5-47"><a href="#cb5-47" aria-label="47"></a>    ax1.annotate(</span>
-<span id="cb5-48"><a href="#cb5-48" aria-label="48"></a>        <span class="ss">f"</span><span class="sc">{</span>error_contribution<span class="sc">:.0f}</span><span class="ss">"</span>,</span>
-<span id="cb5-49"><a href="#cb5-49" aria-label="49"></a>        (x, (y <span class="op">+</span> prediction) <span class="op">/</span> <span class="dv">2</span>),</span>
-<span id="cb5-50"><a href="#cb5-50" aria-label="50"></a>        xytext<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">3</span>),</span>
-<span id="cb5-51"><a href="#cb5-51" aria-label="51"></a>        textcoords<span class="op">=</span><span class="st">"offset points"</span>,</span>
-<span id="cb5-52"><a href="#cb5-52" aria-label="52"></a>        color<span class="op">=</span><span class="st">"purple"</span></span>
-<span id="cb5-53"><a href="#cb5-53" aria-label="53"></a>    )</span>
-<span id="cb5-54"><a href="#cb5-54" aria-label="54"></a></span>
-<span id="cb5-55"><a href="#cb5-55" aria-label="55"></a>ax1.set_title(<span class="st">"房屋价格与预测直线"</span>)</span>
-<span id="cb5-56"><a href="#cb5-56" aria-label="56"></a>ax1.set_xlabel(<span class="st">"面积（千平方英尺）"</span>)</span>
-<span id="cb5-57"><a href="#cb5-57" aria-label="57"></a>ax1.set_ylabel(<span class="st">"房价（千美元）"</span>)</span>
-<span id="cb5-58"><a href="#cb5-58" aria-label="58"></a>ax1.legend()</span>
-<span id="cb5-59"><a href="#cb5-59" aria-label="59"></a>ax1.grid(<span class="va">True</span>)</span>
-<span id="cb5-60"><a href="#cb5-60" aria-label="60"></a></span>
-<span id="cb5-61"><a href="#cb5-61" aria-label="61"></a><span class="co"># 右上：不同 w 和 b 对应的代价等高线</span></span>
-<span id="cb5-62"><a href="#cb5-62" aria-label="62"></a>contour_levels <span class="op">=</span> np.linspace(</span>
-<span id="cb5-63"><a href="#cb5-63" aria-label="63"></a>    np.<span class="bu">min</span>(J_values),</span>
-<span id="cb5-64"><a href="#cb5-64" aria-label="64"></a>    np.<span class="bu">min</span>(J_values) <span class="op">+</span> <span class="dv">100000</span>,</span>
-<span id="cb5-65"><a href="#cb5-65" aria-label="65"></a>    <span class="dv">20</span></span>
-<span id="cb5-66"><a href="#cb5-66" aria-label="66"></a>)</span>
-<span id="cb5-67"><a href="#cb5-67" aria-label="67"></a></span>
-<span id="cb5-68"><a href="#cb5-68" aria-label="68"></a>contours <span class="op">=</span> ax2.contour(</span>
-<span id="cb5-69"><a href="#cb5-69" aria-label="69"></a>    W, B, J_values,</span>
-<span id="cb5-70"><a href="#cb5-70" aria-label="70"></a>    levels<span class="op">=</span>contour_levels,</span>
-<span id="cb5-71"><a href="#cb5-71" aria-label="71"></a>    cmap<span class="op">=</span><span class="st">"plasma"</span></span>
-<span id="cb5-72"><a href="#cb5-72" aria-label="72"></a>)</span>
-<span id="cb5-73"><a href="#cb5-73" aria-label="73"></a>ax2.clabel(contours, inline<span class="op">=</span><span class="va">True</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
-<span id="cb5-74"><a href="#cb5-74" aria-label="74"></a>ax2.scatter(w_selected, b_selected, color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">60</span>, label<span class="op">=</span><span class="st">"示例参数"</span>)</span>
-<span id="cb5-75"><a href="#cb5-75" aria-label="75"></a>ax2.scatter(w_min, b_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">130</span>, label<span class="op">=</span><span class="st">"网格中的最低点"</span>)</span>
-<span id="cb5-76"><a href="#cb5-76" aria-label="76"></a>ax2.set_title(<span class="st">"代价等高线"</span>)</span>
-<span id="cb5-77"><a href="#cb5-77" aria-label="77"></a>ax2.set_xlabel(<span class="st">"w"</span>)</span>
-<span id="cb5-78"><a href="#cb5-78" aria-label="78"></a>ax2.set_ylabel(<span class="st">"b"</span>)</span>
-<span id="cb5-79"><a href="#cb5-79" aria-label="79"></a>ax2.legend()</span>
-<span id="cb5-80"><a href="#cb5-80" aria-label="80"></a>ax2.grid(<span class="va">True</span>)</span>
-<span id="cb5-81"><a href="#cb5-81" aria-label="81"></a></span>
-<span id="cb5-82"><a href="#cb5-82" aria-label="82"></a><span class="co"># 下方：代价三维曲面</span></span>
-<span id="cb5-83"><a href="#cb5-83" aria-label="83"></a>ax3.plot_surface(W, B, J_values, cmap<span class="op">=</span><span class="st">"viridis"</span>, edgecolor<span class="op">=</span><span class="st">"none"</span>)</span>
-<span id="cb5-84"><a href="#cb5-84" aria-label="84"></a>ax3.scatter(w_selected, b_selected, compute_cost(</span>
-<span id="cb5-85"><a href="#cb5-85" aria-label="85"></a>    x_train, y_train, w_selected, b_selected</span>
-<span id="cb5-86"><a href="#cb5-86" aria-label="86"></a>), color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">50</span>)</span>
-<span id="cb5-87"><a href="#cb5-87" aria-label="87"></a>ax3.scatter(w_min, b_min, j_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
-<span id="cb5-88"><a href="#cb5-88" aria-label="88"></a>ax3.set_title(<span class="st">"代价随 w 和 b 的变化"</span>)</span>
-<span id="cb5-89"><a href="#cb5-89" aria-label="89"></a>ax3.set_xlabel(<span class="st">"w"</span>)</span>
-<span id="cb5-90"><a href="#cb5-90" aria-label="90"></a>ax3.set_ylabel(<span class="st">"b"</span>)</span>
-<span id="cb5-91"><a href="#cb5-91" aria-label="91"></a>ax3.set_zlabel(<span class="st">"代价"</span>)</span>
-<span id="cb5-92"><a href="#cb5-92" aria-label="92"></a></span>
-<span id="cb5-93"><a href="#cb5-93" aria-label="93"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-label="1"></a><span class="co"># 选一组参数作为示例</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-label="2"></a>w_selected <span class="op">=</span> <span class="dv">200</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-label="3"></a>b_selected <span class="op">=</span> <span class="op">-</span><span class="dv">100</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-label="4"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-label="5"></a><span class="co"># 计算这组参数下的预测值</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-label="6"></a>y_pred_selected <span class="op">=</span> w_selected <span class="op">*</span> x_train <span class="op">+</span> b_selected</span>
+<span id="cb6-7"><a href="#cb6-7" aria-label="7"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-label="8"></a><span class="co"># 生成不同的 w 和 b，用来计算代价</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-label="9"></a>w_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">100</span>, <span class="dv">500</span>, <span class="dv">100</span>)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-label="10"></a>b_values <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">250</span>, <span class="dv">350</span>, <span class="dv">100</span>)</span>
+<span id="cb6-11"><a href="#cb6-11" aria-label="11"></a>W, B <span class="op">=</span> np.meshgrid(w_values, b_values)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-label="12"></a>J_values <span class="op">=</span> np.zeros_like(W)</span>
+<span id="cb6-13"><a href="#cb6-13" aria-label="13"></a></span>
+<span id="cb6-14"><a href="#cb6-14" aria-label="14"></a><span class="cf">for</span> row <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">0</span>]):</span>
+<span id="cb6-15"><a href="#cb6-15" aria-label="15"></a>    <span class="cf">for</span> col <span class="kw">in</span> <span class="bu">range</span>(W.shape[<span class="dv">1</span>]):</span>
+<span id="cb6-16"><a href="#cb6-16" aria-label="16"></a>        J_values[row, col] <span class="op">=</span> compute_cost(</span>
+<span id="cb6-17"><a href="#cb6-17" aria-label="17"></a>            x_train, y_train, W[row, col], B[row, col]</span>
+<span id="cb6-18"><a href="#cb6-18" aria-label="18"></a>        )</span>
+<span id="cb6-19"><a href="#cb6-19" aria-label="19"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-label="20"></a><span class="co"># 找出这组网格中代价最小的位置</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-label="21"></a>min_index <span class="op">=</span> np.unravel_index(np.argmin(J_values), J_values.shape)</span>
+<span id="cb6-22"><a href="#cb6-22" aria-label="22"></a>w_min <span class="op">=</span> W[min_index]</span>
+<span id="cb6-23"><a href="#cb6-23" aria-label="23"></a>b_min <span class="op">=</span> B[min_index]</span>
+<span id="cb6-24"><a href="#cb6-24" aria-label="24"></a>j_min <span class="op">=</span> J_values[min_index]</span>
+<span id="cb6-25"><a href="#cb6-25" aria-label="25"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-label="26"></a><span class="co"># 创建左上、右上和下方三个绘图区</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-label="27"></a>fig <span class="op">=</span> plt.figure(figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">11</span>))</span>
+<span id="cb6-28"><a href="#cb6-28" aria-label="28"></a>grid <span class="op">=</span> fig.add_gridspec(<span class="dv">2</span>, <span class="dv">2</span>, height_ratios<span class="op">=</span>[<span class="dv">1</span>, <span class="fl">1.2</span>])</span>
+<span id="cb6-29"><a href="#cb6-29" aria-label="29"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-label="30"></a>ax1 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">0</span>])</span>
+<span id="cb6-31"><a href="#cb6-31" aria-label="31"></a>ax2 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">0</span>, <span class="dv">1</span>])</span>
+<span id="cb6-32"><a href="#cb6-32" aria-label="32"></a>ax3 <span class="op">=</span> fig.add_subplot(grid[<span class="dv">1</span>, :], projection<span class="op">=</span><span class="st">"3d"</span>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-label="33"></a></span>
+<span id="cb6-34"><a href="#cb6-34" aria-label="34"></a><span class="co"># 左上：训练数据、预测直线和每个样本的误差</span></span>
+<span id="cb6-35"><a href="#cb6-35" aria-label="35"></a>x_line <span class="op">=</span> np.linspace(np.<span class="bu">min</span>(x_train), np.<span class="bu">max</span>(x_train), <span class="dv">100</span>)</span>
+<span id="cb6-36"><a href="#cb6-36" aria-label="36"></a>y_line <span class="op">=</span> w_selected <span class="op">*</span> x_line <span class="op">+</span> b_selected</span>
+<span id="cb6-37"><a href="#cb6-37" aria-label="37"></a></span>
+<span id="cb6-38"><a href="#cb6-38" aria-label="38"></a>ax1.scatter(x_train, y_train, color<span class="op">=</span><span class="st">"red"</span>, marker<span class="op">=</span><span class="st">"x"</span>, s<span class="op">=</span><span class="dv">80</span>, label<span class="op">=</span><span class="st">"真实房价"</span>)</span>
+<span id="cb6-39"><a href="#cb6-39" aria-label="39"></a>ax1.plot(x_line, y_line, color<span class="op">=</span><span class="st">"blue"</span>, linewidth<span class="op">=</span><span class="dv">3</span>, label<span class="op">=</span><span class="st">"预测直线"</span>)</span>
+<span id="cb6-40"><a href="#cb6-40" aria-label="40"></a></span>
+<span id="cb6-41"><a href="#cb6-41" aria-label="41"></a><span class="cf">for</span> x, y, prediction <span class="kw">in</span> <span class="bu">zip</span>(x_train, y_train, y_pred_selected):</span>
+<span id="cb6-42"><a href="#cb6-42" aria-label="42"></a>    ax1.plot(</span>
+<span id="cb6-43"><a href="#cb6-43" aria-label="43"></a>        [x, x], [y, prediction],</span>
+<span id="cb6-44"><a href="#cb6-44" aria-label="44"></a>        color<span class="op">=</span><span class="st">"purple"</span>, linestyle<span class="op">=</span><span class="st">":"</span>, linewidth<span class="op">=</span><span class="dv">2</span></span>
+<span id="cb6-45"><a href="#cb6-45" aria-label="45"></a>    )</span>
+<span id="cb6-46"><a href="#cb6-46" aria-label="46"></a>    error_contribution <span class="op">=</span> (prediction <span class="op">-</span> y) <span class="op">**</span> <span class="dv">2</span> <span class="op">/</span> <span class="dv">2</span></span>
+<span id="cb6-47"><a href="#cb6-47" aria-label="47"></a>    ax1.annotate(</span>
+<span id="cb6-48"><a href="#cb6-48" aria-label="48"></a>        <span class="ss">f"</span><span class="sc">{</span>error_contribution<span class="sc">:.0f}</span><span class="ss">"</span>,</span>
+<span id="cb6-49"><a href="#cb6-49" aria-label="49"></a>        (x, (y <span class="op">+</span> prediction) <span class="op">/</span> <span class="dv">2</span>),</span>
+<span id="cb6-50"><a href="#cb6-50" aria-label="50"></a>        xytext<span class="op">=</span>(<span class="dv">5</span>, <span class="dv">3</span>),</span>
+<span id="cb6-51"><a href="#cb6-51" aria-label="51"></a>        textcoords<span class="op">=</span><span class="st">"offset points"</span>,</span>
+<span id="cb6-52"><a href="#cb6-52" aria-label="52"></a>        color<span class="op">=</span><span class="st">"purple"</span></span>
+<span id="cb6-53"><a href="#cb6-53" aria-label="53"></a>    )</span>
+<span id="cb6-54"><a href="#cb6-54" aria-label="54"></a></span>
+<span id="cb6-55"><a href="#cb6-55" aria-label="55"></a>ax1.set_title(<span class="st">"房屋价格与预测直线"</span>)</span>
+<span id="cb6-56"><a href="#cb6-56" aria-label="56"></a>ax1.set_xlabel(<span class="st">"面积（千平方英尺）"</span>)</span>
+<span id="cb6-57"><a href="#cb6-57" aria-label="57"></a>ax1.set_ylabel(<span class="st">"房价（千美元）"</span>)</span>
+<span id="cb6-58"><a href="#cb6-58" aria-label="58"></a>ax1.legend()</span>
+<span id="cb6-59"><a href="#cb6-59" aria-label="59"></a>ax1.grid(<span class="va">True</span>)</span>
+<span id="cb6-60"><a href="#cb6-60" aria-label="60"></a></span>
+<span id="cb6-61"><a href="#cb6-61" aria-label="61"></a><span class="co"># 右上：不同 w 和 b 对应的代价等高线</span></span>
+<span id="cb6-62"><a href="#cb6-62" aria-label="62"></a>contour_levels <span class="op">=</span> np.linspace(</span>
+<span id="cb6-63"><a href="#cb6-63" aria-label="63"></a>    np.<span class="bu">min</span>(J_values),</span>
+<span id="cb6-64"><a href="#cb6-64" aria-label="64"></a>    np.<span class="bu">min</span>(J_values) <span class="op">+</span> <span class="dv">100000</span>,</span>
+<span id="cb6-65"><a href="#cb6-65" aria-label="65"></a>    <span class="dv">20</span></span>
+<span id="cb6-66"><a href="#cb6-66" aria-label="66"></a>)</span>
+<span id="cb6-67"><a href="#cb6-67" aria-label="67"></a></span>
+<span id="cb6-68"><a href="#cb6-68" aria-label="68"></a>contours <span class="op">=</span> ax2.contour(</span>
+<span id="cb6-69"><a href="#cb6-69" aria-label="69"></a>    W, B, J_values,</span>
+<span id="cb6-70"><a href="#cb6-70" aria-label="70"></a>    levels<span class="op">=</span>contour_levels,</span>
+<span id="cb6-71"><a href="#cb6-71" aria-label="71"></a>    cmap<span class="op">=</span><span class="st">"plasma"</span></span>
+<span id="cb6-72"><a href="#cb6-72" aria-label="72"></a>)</span>
+<span id="cb6-73"><a href="#cb6-73" aria-label="73"></a>ax2.clabel(contours, inline<span class="op">=</span><span class="va">True</span>, fontsize<span class="op">=</span><span class="dv">8</span>)</span>
+<span id="cb6-74"><a href="#cb6-74" aria-label="74"></a>ax2.scatter(w_selected, b_selected, color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">60</span>, label<span class="op">=</span><span class="st">"示例参数"</span>)</span>
+<span id="cb6-75"><a href="#cb6-75" aria-label="75"></a>ax2.scatter(w_min, b_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">130</span>, label<span class="op">=</span><span class="st">"网格中的最低点"</span>)</span>
+<span id="cb6-76"><a href="#cb6-76" aria-label="76"></a>ax2.set_title(<span class="st">"代价等高线"</span>)</span>
+<span id="cb6-77"><a href="#cb6-77" aria-label="77"></a>ax2.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb6-78"><a href="#cb6-78" aria-label="78"></a>ax2.set_ylabel(<span class="st">"b"</span>)</span>
+<span id="cb6-79"><a href="#cb6-79" aria-label="79"></a>ax2.legend()</span>
+<span id="cb6-80"><a href="#cb6-80" aria-label="80"></a>ax2.grid(<span class="va">True</span>)</span>
+<span id="cb6-81"><a href="#cb6-81" aria-label="81"></a></span>
+<span id="cb6-82"><a href="#cb6-82" aria-label="82"></a><span class="co"># 下方：代价三维曲面</span></span>
+<span id="cb6-83"><a href="#cb6-83" aria-label="83"></a>ax3.plot_surface(W, B, J_values, cmap<span class="op">=</span><span class="st">"viridis"</span>, edgecolor<span class="op">=</span><span class="st">"none"</span>)</span>
+<span id="cb6-84"><a href="#cb6-84" aria-label="84"></a>ax3.scatter(w_selected, b_selected, compute_cost(</span>
+<span id="cb6-85"><a href="#cb6-85" aria-label="85"></a>    x_train, y_train, w_selected, b_selected</span>
+<span id="cb6-86"><a href="#cb6-86" aria-label="86"></a>), color<span class="op">=</span><span class="st">"blue"</span>, s<span class="op">=</span><span class="dv">50</span>)</span>
+<span id="cb6-87"><a href="#cb6-87" aria-label="87"></a>ax3.scatter(w_min, b_min, j_min, color<span class="op">=</span><span class="st">"green"</span>, marker<span class="op">=</span><span class="st">"*"</span>, s<span class="op">=</span><span class="dv">100</span>)</span>
+<span id="cb6-88"><a href="#cb6-88" aria-label="88"></a>ax3.set_title(<span class="st">"代价随 w 和 b 的变化"</span>)</span>
+<span id="cb6-89"><a href="#cb6-89" aria-label="89"></a>ax3.set_xlabel(<span class="st">"w"</span>)</span>
+<span id="cb6-90"><a href="#cb6-90" aria-label="90"></a>ax3.set_ylabel(<span class="st">"b"</span>)</span>
+<span id="cb6-91"><a href="#cb6-91" aria-label="91"></a>ax3.set_zlabel(<span class="st">"代价"</span>)</span>
+<span id="cb6-92"><a href="#cb6-92" aria-label="92"></a></span>
+<span id="cb6-93"><a href="#cb6-93" aria-label="93"></a>plt.show()</span></code></pre></div><button title="复制到剪贴板" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stderr">
 <pre><code>c:\Users\zhanglx\anaconda3\Lib\site-packages\ipympl\backend_nbagg.py:335: UserWarning: Glyph 25151 (\N{CJK UNIFIED IDEOGRAPH-623F}) missing from font(s) DejaVu Sans.
   self.figure.savefig(buf, format='png', dpi='figure')
