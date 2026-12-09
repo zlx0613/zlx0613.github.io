@@ -322,6 +322,55 @@
     "text": "10. 本篇总结\n梯度下降通过计算代价函数对参数的偏导数，反复调整模型参数：\n\\[\n\\text{新参数}\n=\n\\text{旧参数}\n-\n\\text{学习率}\n\\times\n\\text{代价函数的梯度}\n\\]"
   },
   {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降",
+    "href": "posts/machine-learning-3/index.html#梯度下降",
+    "title": "机器学习笔记03",
+    "section": "梯度下降",
+    "text": "梯度下降"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#代价函数",
+    "href": "posts/machine-learning-3/index.html#代价函数",
+    "title": "机器学习笔记03",
+    "section": "代价函数",
+    "text": "代价函数\n这个实验会用到： - Numpy: 用于科学计算的Python库 - Matplotlib: 用于绘图的Python库"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#本实验目标",
+    "href": "posts/machine-learning-3/index.html#本实验目标",
+    "title": "机器学习笔记03",
+    "section": "本实验目标",
+    "text": "本实验目标\n\n使用梯度下降自动优化参数 \\(w\\) 和 \\(b\\)。"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#问题描述",
+    "href": "posts/machine-learning-3/index.html#问题描述",
+    "title": "机器学习笔记03",
+    "section": "问题描述",
+    "text": "问题描述\n沿用前面实验中的两个数据点：\n\n一栋面积为 1000 平方英尺的房屋，售价为 300,000 美元。\n一栋面积为 2000 平方英尺的房屋，售价为 500,000 美元。\n\n\n\n\n房屋面积（千平方英尺）\n房价（千美元）\n\n\n\n\n1\n300\n\n\n2\n500"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#梯度下降小结",
+    "href": "posts/machine-learning-3/index.html#梯度下降小结",
+    "title": "机器学习笔记03",
+    "section": "梯度下降小结",
+    "text": "梯度下降小结\n到目前为止，我们已经建立了一个线性模型，用来预测第 \\(i\\) 个样本的结果：\n\\[\nf_{w,b}(x^{(i)}) = wx^{(i)} + b\n\\]\n在线性回归中，我们使用训练数据来确定参数 \\(w\\) 和 \\(b\\)。目标是尽量减小模型预测值 \\(f_{w,b}(x^{(i)})\\) 与真实值 \\(y^{(i)}\\) 之间的误差。\n衡量预测误差的指标称为代价函数，记作 \\(J(w,b)\\)。训练时，我们会计算模型在全部 \\(m\\) 个训练样本上的总代价：\n\\[\nJ(w,b) = \\frac{1}{2m} \\sum_{i=0}^{m-1}\n\\left(f_{w,b}(x^{(i)}) - y^{(i)}\\right)^2\n\\]"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#实现梯度下降",
+    "href": "posts/machine-learning-3/index.html#实现梯度下降",
+    "title": "机器学习笔记03",
+    "section": "实现梯度下降",
+    "text": "实现梯度下降\n本实验将实现用于单个特征的梯度下降算法，需要编写三个函数：\n\ncompute_gradient：实现上文公式（4）和公式（5），计算参数的梯度。\ncompute_cost：实现上文公式（2），计算代价函数。这个函数的代码来自前一个实验。\ngradient_descent：调用 compute_gradient 和 compute_cost，执行梯度下降。\n\n\n命名约定\n\nPython 变量名会根据偏导数来命名。例如，\\(\\frac{\\partial J(w,b)}{\\partial b}\\) 对应变量名 dj_db。\nw.r.t. 是 “with respect to” 的缩写，意思是“关于……求导”。例如，\\(\\frac{\\partial J(w,b)}{\\partial b}\\) 表示代价函数 \\(J(w,b)\\) 关于参数 \\(b\\) 的偏导数。\n\n\n\n\n\n\n\n\n\n\n\n\n梯度下降\n现在我们已经可以计算梯度，接下来将在 gradient_descent 函数中实现上文公式（3）所描述的梯度下降算法。具体实现步骤请看代码中的注释。\n下面将使用这个函数，在训练数据上寻找较优的参数 \\(w\\) 和 \\(b\\)。\n算梯度，更新参数，记录结果，重复循环\n函数结束后返回： 1. 最后得到的 w 2. 最后得到的 b 3. 每次迭代的代价记录 4. 每次迭代的参数记录\n\n\nIteration    0: Cost 7.93e+04  dj_dw: -6.500e+02, dj_db: -4.000e+02   w:  6.500e+00, b: 4.00000e+00\nIteration 1000: Cost 3.41e+00  dj_dw: -3.712e-01, dj_db:  6.007e-01   w:  1.949e+02, b: 1.08228e+02\nIteration 2000: Cost 7.93e-01  dj_dw: -1.789e-01, dj_db:  2.895e-01   w:  1.975e+02, b: 1.03966e+02\nIteration 3000: Cost 1.84e-01  dj_dw: -8.625e-02, dj_db:  1.396e-01   w:  1.988e+02, b: 1.01912e+02\nIteration 4000: Cost 4.28e-02  dj_dw: -4.158e-02, dj_db:  6.727e-02   w:  1.994e+02, b: 1.00922e+02\nIteration 5000: Cost 9.95e-03  dj_dw: -2.004e-02, dj_db:  3.243e-02   w:  1.997e+02, b: 1.00444e+02\nIteration 6000: Cost 2.31e-03  dj_dw: -9.660e-03, dj_db:  1.563e-02   w:  1.999e+02, b: 1.00214e+02\nIteration 7000: Cost 5.37e-04  dj_dw: -4.657e-03, dj_db:  7.535e-03   w:  1.999e+02, b: 1.00103e+02\nIteration 8000: Cost 1.25e-04  dj_dw: -2.245e-03, dj_db:  3.632e-03   w:  2.000e+02, b: 1.00050e+02\nIteration 9000: Cost 2.90e-05  dj_dw: -1.082e-03, dj_db:  1.751e-03   w:  2.000e+02, b: 1.00024e+02\n(w,b) found by gradient descent: (199.9929,100.0116)\n\n\n\n\n梯度下降中的代价与迭代次数\n绘制代价随迭代次数变化的曲线，可以用来观察梯度下降的进展。在成功运行的情况下，代价应当逐步降低。\n由于初始阶段的代价下降得很快，观察图像时，通常需要把初始阶段和后期阶段放在不同的尺度下查看。请留意下方图中坐标轴的刻度，以及对应的迭代次数。”\n\n\n梯度下降中的代价与迭代次数\n绘制代价随迭代次数变化的曲线，可以用来观察梯度下降的进展。在成功运行的情况下，代价应当逐步降低。\n由于初始阶段的代价下降得很快，观察图像时，通常需要把初始阶段和后期阶段放在不同的尺度下查看。请留意下方图中坐标轴的刻度，以及对应的迭代次数。\n\n\n\n\n\n\n\n\n\n\n\n预测\n现在已经找到了参数 \\(w\\) 和 \\(b\\) 的较优取值，可以用训练得到的模型来预测房屋价格。\n对于训练数据中已有的房屋，模型的预测值与实际价格基本一致。此外，对于训练数据中没有出现过的房屋，模型给出的预测结果也符合预期。\n\n\n1000 sqft house prediction 300.0 Thousand dollars\n1200 sqft house prediction 340.0 Thousand dollars\n2000 sqft house prediction 500.0 Thousand dollars"
+  },
+  {
+    "objectID": "posts/machine-learning-3/index.html#绘图",
+    "href": "posts/machine-learning-3/index.html#绘图",
+    "title": "机器学习笔记03",
+    "section": "绘图",
+    "text": "绘图\n在执行梯度下降的过程中，可以把每次迭代的代价和参数变化绘制在代价函数 \\(J(w,b)\\) 的等高线图上，从而观察梯度下降的过程。\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n在一个较大的学习率下运行十次梯度下降，来观察参数和代价会怎样变化\n\n\nIteration    0: Cost 2.58e+05  dj_dw: -6.500e+02, dj_db: -4.000e+02   w:  5.200e+02, b: 3.20000e+02\nIteration    1: Cost 7.82e+05  dj_dw:  1.130e+03, dj_db:  7.000e+02   w: -3.840e+02, b:-2.40000e+02\nIteration    2: Cost 2.37e+06  dj_dw: -1.970e+03, dj_db: -1.216e+03   w:  1.192e+03, b: 7.32800e+02\nIteration    3: Cost 7.19e+06  dj_dw:  3.429e+03, dj_db:  2.121e+03   w: -1.551e+03, b:-9.63840e+02\nIteration    4: Cost 2.18e+07  dj_dw: -5.974e+03, dj_db: -3.691e+03   w:  3.228e+03, b: 1.98886e+03\nIteration    5: Cost 6.62e+07  dj_dw:  1.040e+04, dj_db:  6.431e+03   w: -5.095e+03, b:-3.15579e+03\nIteration    6: Cost 2.01e+08  dj_dw: -1.812e+04, dj_db: -1.120e+04   w:  9.402e+03, b: 5.80237e+03\nIteration    7: Cost 6.09e+08  dj_dw:  3.156e+04, dj_db:  1.950e+04   w: -1.584e+04, b:-9.80139e+03\nIteration    8: Cost 1.85e+09  dj_dw: -5.496e+04, dj_db: -3.397e+04   w:  2.813e+04, b: 1.73730e+04\nIteration    9: Cost 5.60e+09  dj_dw:  9.572e+04, dj_db:  5.916e+04   w: -4.845e+04, b:-2.99567e+04"
+  },
+  {
     "objectID": "experiments/machine-learning-1.html",
     "href": "experiments/machine-learning-1.html",
     "title": "线性回归模型",
